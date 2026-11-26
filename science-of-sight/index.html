@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Science of Sight — Human Vision Presentation</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- Modern Clean Typography & Font Stacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Architecture: Beautiful Simplicity -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Subtle Ambient Dust Canvas (Non-intrusive Academic Atmosphere) -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Top Thin Progress Bar -->
+  <div id="progress-line-container">
+    <div id="progress-line-fill"></div>
+  </div>
+
+  <!-- Top Presentation HUD (Clean Academic Header) -->
+  <header id="presentation-hud">
+    <div class="hud-left">
+      <span id="hud-topic-tag" class="hud-topic-tag">THE SCIENCE OF SIGHT</span>
+      <div class="hud-divider"></div>
+      <span id="hud-title-val" class="hud-slide-title">THE SCIENCE OF SIGHT</span>
+    </div>
+    <div class="hud-right">
+      <button id="btn-toggle-presenter" class="hud-touch-btn" title="Toggle Presenter Speaker Notes">
+        <span>🎙️</span> NOTES
+      </button>
+      <button id="btn-toggle-cinema" class="hud-touch-btn" title="Toggle Focus Mode">
+        <span>👁️</span> FOCUS
+      </button>
+      <button id="btn-toggle-sound" class="hud-touch-btn" title="Toggle Sound Feedback">
+        <span>🔊</span> AUDIO
+      </button>
+      <button id="btn-toggle-fullscreen" class="hud-touch-btn" title="Toggle Fullscreen">
+        <span>⛶</span> FULLSCREEN
+      </button>
+    </div>
+  </header>
+
+  <!-- Presenter Speaker Notes Modal (Touch-Friendly Drawer) -->
+  <div id="presenter-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <span id="presenter-scene-badge" class="drawer-badge">INTRODUCTORY BIOPHYSICS // 01</span>
+        <span id="presenter-scene-title" class="drawer-scene-title">THE SCIENCE OF SIGHT</span>
+      </div>
+      <div class="drawer-telemetry">
+        <span id="presenter-timer" class="timer-display">00:00 / 05:00</span>
+        <span id="presenter-scene-pace" class="pace-display">PACING: ~30s (CONVERSATIONAL ~120 WPM)</span>
+      </div>
+    </div>
+    <div id="presenter-script-body" class="drawer-script-body"></div>
+    <div id="presenter-transition-note" class="drawer-transition-note"></div>
+  </div>
+
+  <!-- =========================================================================
+       PRESENTATION STAGE (THE 10 PRESENTATION SCENES)
+       ========================================================================= -->
+  <main id="presentation-stage">
+
+    <!-- =======================================================================
+         SCENE 01: THE SCIENCE OF SIGHT (HERO / OPENING)
+         ======================================================================= -->
+    <section class="scene active" id="scene-01">
+      <div class="scene-layout-hero">
+        <div class="scene-left-col">
+          <span class="scene-topic-badge">THE SCIENCE OF SIGHT // 01</span>
+          <h1 class="scene-heading-xl">THE SCIENCE<br><span style="color:var(--accent-primary);">OF SIGHT.</span></h1>
+          <p class="scene-lead-p">How the human eye transforms light into vision.</p>
+
+          <div class="opening-question-box">
+            "How does light become vision? Every second, trillions of photons enter your eyes, creating the vibrant world you experience."
+          </div>
+
+          <div class="editorial-card mt-20" style="margin-top:20px;">
+            <div class="card-label">THE HUMAN EYE AT A GLANCE</div>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:8px;">
+              <div>
+                <div style="font-family:var(--font-editorial); font-size:26px; font-weight:800; color:var(--accent-primary);">~60 D</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Focusing Power</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-editorial); font-size:26px; font-weight:800; color:var(--accent-warm);">126M</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Light Sensors</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-editorial); font-size:26px; font-weight:800; color:var(--accent-secondary);">1.2M</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Nerve Fibers</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button id="btn-start-keynote" class="btn-touch-primary">
+              START PRESENTATION ▶
+            </button>
+          </div>
+        </div>
+
+        <div class="scene-right-col visual-container">
+          <div id="scene-01-canvas-container" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+            <canvas id="scene-01-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 02: HOW VISION BEGINS
+         ======================================================================= -->
+    <section class="scene" id="scene-02">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <canvas id="scene-02-canvas"></canvas>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">LIGHT &amp; VISION // 02</span>
+          <h2 class="scene-heading-lg">HOW VISION BEGINS</h2>
+          <p class="scene-lead-p">From a light source to the human eye: the physical pathway that lets us see our surroundings.</p>
+
+          <div class="vision-flow-steps">
+            <div class="flow-step-card active" data-stage="1">
+              <div class="step-badge">1</div>
+              <div class="step-text">
+                <strong style="color:var(--text-primary); display:block; font-size:14.5px;">Light leaves a source</strong>
+                <span style="font-size:13px; color:var(--text-secondary);">The sun, a lightbulb, or a fire emits light rays across space.</span>
+              </div>
+            </div>
+
+            <div class="flow-step-card" data-stage="2">
+              <div class="step-badge">2</div>
+              <div class="step-text">
+                <strong style="color:var(--text-primary); display:block; font-size:14.5px;">Light bounces off objects</strong>
+                <span style="font-size:13px; color:var(--text-secondary);">Objects absorb some colors and reflect others straight toward our eyes.</span>
+              </div>
+            </div>
+
+            <div class="flow-step-card" data-stage="3">
+              <div class="step-badge">3</div>
+              <div class="step-text">
+                <strong style="color:var(--text-primary); display:block; font-size:14.5px;">Light enters the eye</strong>
+                <span style="font-size:13px; color:var(--text-secondary);">The cornea and natural lens bend the incoming rays into sharp focus.</span>
+              </div>
+            </div>
+
+            <div class="flow-step-card" data-stage="4">
+              <div class="step-badge">4</div>
+              <div class="step-text">
+                <strong style="color:var(--text-primary); display:block; font-size:14.5px;">Converted to electrical signals</strong>
+                <span style="font-size:13px; color:var(--text-secondary);">Sensory cells in the retina convert photons into nerve impulses for the brain.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 03: MEET THE HUMAN EYE (MAJOR OVERHAUL)
+         2-Column: Left Large SVG cross-section, Right 6 Structure Cards + Reset
+         ======================================================================= -->
+    <section class="scene" id="scene-03">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <div id="scene-03-svg-container">
+            <!-- editorial_anatomy.svg will be dynamically inserted here -->
+          </div>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">OCULAR ANATOMY // 03</span>
+          <h2 class="scene-heading-lg">MEET THE HUMAN EYE</h2>
+          <p class="scene-lead-p">Six foundational structures working together as a precision optical instrument.</p>
+
+          <div class="anatomy-list-group">
+            <div class="anatomy-structure-item active" data-structure="cornea">
+              <div class="struct-header-row">
+                <span class="struct-num">1</span>
+                <span class="struct-title">Cornea</span>
+              </div>
+              <div class="struct-desc">The clear front window that provides most of the eye's light-bending power.</div>
+            </div>
+
+            <div class="anatomy-structure-item" data-structure="iris">
+              <div class="struct-header-row">
+                <span class="struct-num">2</span>
+                <span class="struct-title">Iris</span>
+              </div>
+              <div class="struct-desc">The coloured muscular ring that controls how much light enters the eye.</div>
+            </div>
+
+            <div class="anatomy-structure-item" data-structure="pupil">
+              <div class="struct-header-row">
+                <span class="struct-num">3</span>
+                <span class="struct-title">Pupil</span>
+              </div>
+              <div class="struct-desc">The central opening that widens in dim light and narrows in bright light.</div>
+            </div>
+
+            <div class="anatomy-structure-item" data-structure="lens">
+              <div class="struct-header-row">
+                <span class="struct-num">4</span>
+                <span class="struct-title">Lens</span>
+              </div>
+              <div class="struct-desc">The flexible transparent disc that changes curvature to fine-tune focus.</div>
+            </div>
+
+            <div class="anatomy-structure-item" data-structure="retina">
+              <div class="struct-header-row">
+                <span class="struct-num">5</span>
+                <span class="struct-title">Retina</span>
+              </div>
+              <div class="struct-desc">The light-sensitive biological screen that lines the back of the eye.</div>
+            </div>
+
+            <div class="anatomy-structure-item" data-structure="optic_nerve">
+              <div class="struct-header-row">
+                <span class="struct-num">6</span>
+                <span class="struct-title">Optic Nerve</span>
+              </div>
+              <div class="struct-desc">The high-speed neural cable carrying over one million visual signals to the brain.</div>
+            </div>
+          </div>
+
+          <div class="anatomy-touch-actions">
+            <button id="btn-show-all-labels" class="btn-touch-secondary">
+              <span>👁️</span> SHOW ALL LABELS
+            </button>
+            <button id="btn-reset-anatomy" class="btn-touch-secondary">
+              <span>↺</span> RESET / SHOW ALL
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 04: CONTROLLING THE LIGHT (PUPIL SIMULATOR)
+         ======================================================================= -->
+    <section class="scene" id="scene-04">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <div id="pupil-canvas-wrap">
+            <canvas id="pupil-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">APERTURE CONTROL // 04</span>
+          <h2 class="scene-heading-lg">CONTROLLING THE LIGHT</h2>
+          <p class="scene-lead-p">The pupillary light reflex: An automatic muscular response that protects the eye and sharpens vision.</p>
+
+          <div class="editorial-card">
+            <div class="card-label">LIGHT ENVIRONMENT PRESETS</div>
+            
+            <div class="pupil-env-buttons">
+              <button id="btn-env-bright" class="touch-toggle-card bright-mode">
+                <span style="font-size:20px;">☀️</span>
+                <span>BRIGHT LIGHT</span>
+                <span class="toggle-subtitle">Pupil constricts (2 mm)</span>
+              </button>
+
+              <button id="btn-env-dark" class="touch-toggle-card dark-mode active">
+                <span style="font-size:20px;">🌙</span>
+                <span>DIM LIGHT</span>
+                <span class="toggle-subtitle">Pupil dilates (8 mm)</span>
+              </button>
+            </div>
+
+            <div class="touch-slider-group" style="margin-top:16px;">
+              <div class="slider-label-editorial">
+                <span>FINE-TUNE AMBIENT LIGHT</span>
+                <span id="lux-readout-val" style="color:var(--accent-primary); font-weight:700;">Dim Twilight (0.2 Lux)</span>
+              </div>
+              <input type="range" id="lux-slider" class="touch-slider" min="0.1" max="10000" step="any" value="0.2">
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:16px; border-top:1px solid var(--border-subtle); padding-top:12px;">
+              <div>
+                <div id="telemetry-pupil-diam" style="font-family:var(--font-editorial); font-size:20px; font-weight:800; color:var(--text-primary);">~7.5 mm</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Pupil Diameter</div>
+              </div>
+              <div>
+                <div id="telemetry-active-muscle" style="font-family:var(--font-editorial); font-size:16px; font-weight:700; color:var(--accent-warm);">Radial Dilator</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Active Muscle</div>
+              </div>
+            </div>
+
+            <div id="telemetry-pupil-effect" style="font-size:12.5px; color:var(--text-secondary); margin-top:10px; line-height:1.45;">
+              In dim light, the pupil widens to let in as many photons as possible so we can see in the dark.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 05: FOCUSING THE WORLD (ACCOMMODATION)
+         ======================================================================= -->
+    <section class="scene" id="scene-05">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <canvas id="lens-sim-canvas"></canvas>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">ACCOMMODATION // 05</span>
+          <h2 class="scene-heading-lg">FOCUSING THE WORLD</h2>
+          <p class="scene-lead-p">How the crystalline lens shifts focus: Changing shape dynamically without moving back and forth.</p>
+
+          <div class="editorial-card">
+            <div class="card-label">FOCUS PRESETS</div>
+
+            <div class="focus-preset-buttons">
+              <button id="btn-focus-distant" class="touch-preset-btn active">
+                <span style="font-size:20px;">🏔️</span>
+                <span>DISTANT FOCUS</span>
+                <span style="font-size:11px; color:var(--text-secondary);">Objects > 6 meters away</span>
+              </button>
+
+              <button id="btn-focus-near" class="touch-preset-btn">
+                <span style="font-size:20px;">📱</span>
+                <span>NEAR FOCUS</span>
+                <span style="font-size:11px; color:var(--text-secondary);">Reading up close (< 1 meter)</span>
+              </button>
+            </div>
+
+            <div class="touch-slider-group" style="margin-top:16px;">
+              <div class="slider-label-editorial">
+                <span>FOCUS DISTANCE</span>
+                <span style="color:var(--accent-primary); font-weight:700;">Distant (Relaxed) ↔ Near (Reading)</span>
+              </div>
+              <input type="range" id="focus-slider" class="touch-slider" min="0" max="1" step="0.01" value="0">
+            </div>
+
+            <div class="accommodation-states-box mt-15" style="margin-top:16px;">
+              <div class="acc-state-item active-state" id="state-box-distant">
+                <div class="acc-state-title">🏔️ DISTANT OBJECTS (Looking at the horizon)</div>
+                <div class="acc-state-metrics">Ciliary muscle relaxes • Fibers tighten • Lens flattens (+20 Diopters)</div>
+              </div>
+              <div class="acc-state-item" id="state-box-near" style="margin-top:8px;">
+                <div class="acc-state-title">📱 NEAR OBJECTS (Reading a book or phone)</div>
+                <div class="acc-state-metrics">Ciliary muscle contracts • Fibers slacken • Lens rounds (+33 Diopters)</div>
+              </div>
+            </div>
+
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:12px; border-top:1px solid var(--border-subtle); padding-top:8px;">
+              <strong>Key scientific insight:</strong> A camera lens moves forward and backward to focus. The human lens changes its physical curvature.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 06: HOW AN IMAGE IS FORMED (RAY TRACING ENGINE)
+         ======================================================================= -->
+    <section class="scene" id="scene-06">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <canvas id="ray-tracing-canvas"></canvas>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">IMAGE FORMATION // 06</span>
+          <h2 class="scene-heading-lg">HOW AN IMAGE IS FORMED</h2>
+          <p class="scene-lead-p">Light refraction in action: Incoming rays cross to form an upside-down image on the retina.</p>
+
+          <div class="editorial-card">
+            <div class="card-label">OPTICAL PATH CONTROLS</div>
+
+            <div style="display:flex; gap:10px; margin-bottom:14px;">
+              <button id="btn-mode-ray-diagram" class="btn-touch-secondary active" style="flex:1;">
+                RAY DIAGRAM
+              </button>
+              <button id="btn-mode-eye-anatomy" class="btn-touch-secondary" style="flex:1;">
+                ANATOMY VIEW
+              </button>
+              <button id="btn-replay-rays" class="btn-touch-secondary" style="min-width:60px;">
+                ↺ REPLAY
+              </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
+              <div class="editorial-card highlight" style="padding:12px 16px;">
+                <div style="font-family:var(--font-editorial); font-size:20px; font-weight:800; color:var(--accent-primary);">~60 Diopters</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Total Bending Power</div>
+              </div>
+              <div class="editorial-card highlight" style="padding:12px 16px;">
+                <div style="font-family:var(--font-editorial); font-size:20px; font-weight:800; color:var(--accent-warm);">Inverted &amp; Real</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Retinal Image Type</div>
+              </div>
+            </div>
+
+            <div class="optical-points-list">
+              <div class="optical-point-card">
+                <strong>1. Light Bends:</strong> The cornea and crystalline lens refract parallel light rays inward.
+              </div>
+              <div class="optical-point-card">
+                <strong>2. Rays Cross:</strong> Because rays from top and bottom cross, the image projected on the retina is upside down.
+              </div>
+              <div class="optical-point-card">
+                <strong>3. Brain Reinterprets:</strong> The brain decodes the electrical signals and constructs our upright perception.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 07: THE RETINA: RODS VS. CONES
+         ======================================================================= -->
+    <section class="scene" id="scene-07">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <canvas id="retina-micro-canvas"></canvas>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">LIGHT SENSORS // 07</span>
+          <h2 class="scene-heading-lg">RODS VS. CONES</h2>
+          <p class="scene-lead-p">Why you see in vibrant color by day, but in black-and-white in the dark.</p>
+
+          <div class="photoreceptor-touch-tabs">
+            <button id="btn-retina-cones" class="cell-tab-btn active">
+              <span style="font-size:20px;">☀️</span>
+              <span>CONES: COLOR VISION</span>
+              <span style="font-size:11px; color:var(--text-secondary);">6 Million • Daylight &amp; Sharp Detail</span>
+            </button>
+
+            <button id="btn-retina-rods" class="cell-tab-btn">
+              <span style="font-size:20px;">🌙</span>
+              <span>RODS: NIGHT VISION</span>
+              <span style="font-size:11px; color:var(--text-secondary);">120 Million • Low Light / Darkness</span>
+            </button>
+          </div>
+
+          <div class="editorial-card" style="margin-top:14px;">
+            <p id="retina-mode-desc" class="scene-lead-p" style="font-size:13.5px; line-height:1.5;">
+              <strong>CONE CELLS (THE 4K COLOR CAMERA):</strong> Packed tightly in the very center of your eye (the fovea). They require bright light to activate, giving you razor-sharp 20/20 vision and rich color across Red, Green, and Blue wavelengths.
+            </p>
+
+            <div class="touch-slider-group" style="margin-top:12px;">
+              <div class="slider-label-editorial">
+                <span>SIMULATE AMBIENT LIGHTING</span>
+                <span id="retina-light-label" style="color:var(--accent-primary); font-weight:700;">☀️ Bright Daylight (100% Color)</span>
+              </div>
+              <input type="range" id="retina-light-slider" class="touch-slider" min="0" max="1" step="0.01" value="1">
+            </div>
+
+            <button id="btn-trigger-photon" class="btn-touch-primary" style="width:100%; margin-top:12px; min-height:48px; font-size:13.5px;">
+              ⚡ SWITCH DAY / NIGHT VISION
+            </button>
+
+            <div class="editorial-card highlight" style="margin-top:10px; padding:10px 14px;">
+              <div style="font-size:12px; color:var(--text-primary); line-height:1.45;">
+                💡 <strong>The "Aha!" Fact:</strong> Ever wonder why your bedroom looks black and white at night? Because in dim light, your 6 million cones go to sleep—leaving only your 120 million colorblind rods to guide you!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 08: FROM EYE TO BRAIN (MAJOR OVERHAUL)
+         3-Stage Sequence: Eye -> Signal -> Brain + Play Process Button
+         ======================================================================= -->
+    <section class="scene" id="scene-08">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <div id="scene-08-svg-container">
+            <!-- editorial_brain.svg will be dynamically inserted here -->
+          </div>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">VISUAL PATHWAY // 08</span>
+          <h2 class="scene-heading-lg">FROM EYE TO BRAIN</h2>
+          <p class="scene-lead-p">The journey of sight: Three essential stages from photon capture to conscious understanding.</p>
+
+          <div class="brain-stages-group">
+            <div class="brain-stage-touch-card active" data-stage="1">
+              <div class="brain-stage-badge">1</div>
+              <div class="brain-stage-text-block">
+                <span class="brain-stage-heading">EYE (RETINA)</span>
+                <span class="brain-stage-sub">Light-sensitive cells absorb photons and translate light waves into electrical pulses.</span>
+              </div>
+            </div>
+
+            <div class="brain-stage-touch-card" data-stage="2">
+              <div class="brain-stage-badge">2</div>
+              <div class="brain-stage-text-block">
+                <span class="brain-stage-heading">SIGNAL (OPTIC NERVE)</span>
+                <span class="brain-stage-sub">Over one million nerve fibers transmit the encoded visual data at high speed to the brain.</span>
+              </div>
+            </div>
+
+            <div class="brain-stage-touch-card" data-stage="3">
+              <div class="brain-stage-badge">3</div>
+              <div class="brain-stage-text-block">
+                <span class="brain-stage-heading">BRAIN (VISUAL CORTEX)</span>
+                <span class="brain-stage-sub">The visual cortex at the back of the brain decodes color, motion, and depth into the image we see.</span>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-play-process" class="btn-play-process">
+            <span>▶</span> PLAY COMPLETE PROCESS
+          </button>
+
+          <div class="editorial-card highlight" style="padding:14px 18px; margin-top:8px;">
+            <div style="font-size:12.5px; color:var(--text-primary); line-height:1.5;">
+              <strong>The Brain's Role:</strong> The brain does not simply flip an image right-side up; it actively analyzes edges, movement, and color to construct reality.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 09: VISION CONDITIONS & OPTICAL CORRECTION
+         ======================================================================= -->
+    <section class="scene" id="scene-09">
+      <div class="scene-layout-split">
+        <div class="scene-left-col visual-container">
+          <canvas id="conditions-canvas"></canvas>
+        </div>
+
+        <div class="scene-right-col">
+          <span class="scene-topic-badge">REFRACTIVE OPTICS // 09</span>
+          <h2 class="scene-heading-lg">COMMON VISION PROBLEMS</h2>
+          <p class="scene-lead-p">Nearsightedness, farsightedness, and how corrective lenses bring light back into sharp focus.</p>
+
+          <div class="condition-touch-tabs">
+            <button class="cond-tab-btn active" data-condition="myopia">1. MYOPIA<br><span style="font-size:11px; font-weight:normal;">Nearsighted</span></button>
+            <button class="cond-tab-btn" data-condition="hyperopia">2. HYPEROPIA<br><span style="font-size:11px; font-weight:normal;">Farsighted</span></button>
+            <button class="cond-tab-btn" data-condition="color">3. COLOUR<br><span style="font-size:11px; font-weight:normal;">Deficiency</span></button>
+          </div>
+
+          <div class="editorial-card" style="margin-top:14px;">
+            <p id="condition-summary-desc" style="font-size:14px; color:var(--text-primary); line-height:1.55;">
+              <strong>MYOPIA (NEARSIGHTEDNESS):</strong> The eyeball is slightly too long, causing light to focus <em>in front of</em> the retina. Distant objects appear blurry. Corrected with a <strong>concave (diverging)</strong> lens.
+            </p>
+
+            <div class="lens-toggle-bar">
+              <span style="font-family:var(--font-editorial); font-size:13px; font-weight:700; color:var(--text-primary);">CORRECTIVE GLASSES</span>
+              <button id="btn-toggle-lens" class="btn-toggle-lens-action">
+                APPLY CORRECTIVE LENS
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 10: THE FINAL CONNECTION (GRAND SYNTHESIS)
+         ======================================================================= -->
+    <section class="scene" id="scene-10">
+      <div class="scene-layout-hero">
+        <div class="scene-left-col">
+          <span class="scene-topic-badge">GRAND SYNTHESIS // 10</span>
+          <h1 class="scene-heading-xl">THE FINAL<br><span style="color:var(--accent-primary);">CONNECTION.</span></h1>
+
+          <div class="synthesis-quote-block">
+            <div class="synthesis-statement-line">LIGHT ENTERS.</div>
+            <div class="synthesis-statement-line">THE EYE TRANSLATES.</div>
+            <div class="synthesis-statement-line">THE BRAIN PERCEIVES.</div>
+          </div>
+
+          <p class="scene-lead-p" style="margin-top:18px;">
+            Vision is not simply seeing light. It is an extraordinary collaboration between physics, biological sensors, and brain computation.
+          </p>
+
+          <div class="editorial-card highlight" style="max-width:540px; margin-top:20px;">
+            <div style="font-size:24px; font-weight:800; color:var(--text-primary); margin-bottom:4px;">THANK YOU</div>
+            <div style="font-size:14px; color:var(--accent-primary); margin-bottom:12px;">Questions &amp; Discussion Welcome</div>
+            <div style="display:flex; gap:18px; font-size:12.5px; color:var(--text-secondary); border-top:1px solid var(--border-subtle); padding-top:8px;">
+              <span><strong>Speaker:</strong> College Presenter</span>
+              <span><strong>Duration:</strong> ~5 Minutes</span>
+              <span><strong>Topic:</strong> Vision Mechanics</span>
+            </div>
+          </div>
+
+          <div>
+            <button id="btn-restart-presentation" class="btn-touch-primary" style="margin-top:20px;">
+              ↺ RESTART PRESENTATION
+            </button>
+          </div>
+        </div>
+
+        <div class="scene-right-col visual-container">
+          <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:20px;">
+            <div class="editorial-card" style="width:100%; text-align:center; padding:18px;">
+              <div class="card-label">THE COMPLETE PATHWAY OF SIGHT</div>
+              <div style="display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:10px; margin-top:12px; font-family:var(--font-editorial); font-size:13.5px; font-weight:700;">
+                <span style="color:var(--accent-warm);">1. LIGHT</span>
+                <span>→</span>
+                <span style="color:var(--accent-primary);">2. EYE</span>
+                <span>→</span>
+                <span style="color:var(--accent-warm);">3. RETINA</span>
+                <span>→</span>
+                <span style="color:var(--accent-secondary);">4. OPTIC NERVE</span>
+                <span>→</span>
+                <span style="color:var(--accent-primary);">5. BRAIN</span>
+                <span>→</span>
+                <span style="color:var(--accent-secondary);">6. VISION</span>
+              </div>
+            </div>
+
+            <img src="assets/illustrations/slide_10_synthesis.png" alt="Grand Synthesis Visual" style="max-width:90%; max-height:360px; object-fit:contain; border-radius:12px;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       TOUCHSCREEN-FIRST PERSISTENT BOTTOM NAVIGATION BAR
+       Min 56px touch targets, generous spacing, slide counter & overview modal
+       ========================================================================= -->
+  <footer id="bottom-dock">
+    <button id="btn-nav-prev" class="nav-touch-btn prev-btn">
+      <span>◀</span> PREVIOUS
+    </button>
+
+    <div class="dock-center-controls">
+      <div id="hud-counter-val" class="slide-counter-badge">
+        Slide 01 of 10
+      </div>
+      <button id="btn-slide-overview" class="overview-touch-btn" title="View all 10 presentation slides">
+        <span>📑</span> OVERVIEW
+      </button>
+    </div>
+
+    <button id="btn-nav-next" class="nav-touch-btn next-btn">
+      NEXT <span>▶</span>
+    </button>
+  </footer>
+
+  <!-- =========================================================================
+       SLIDE OVERVIEW MODAL / DRAWER
+       Full grid of all 10 slides with large touch cards for instant jumping
+       ========================================================================= -->
+  <div id="slide-overview-modal">
+    <div class="overview-dialog">
+      <div class="overview-header">
+        <h3 class="overview-title">Presentation Slide Overview</h3>
+        <button id="btn-close-overview" class="overview-close-btn" title="Close Overview">✕</button>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-slide-card active" data-slide="1">
+          <span class="card-num">SLIDE 01</span>
+          <span class="card-title-text">The Science of Sight</span>
+        </div>
+        <div class="overview-slide-card" data-slide="2">
+          <span class="card-num">SLIDE 02</span>
+          <span class="card-title-text">How Vision Begins</span>
+        </div>
+        <div class="overview-slide-card" data-slide="3">
+          <span class="card-num">SLIDE 03</span>
+          <span class="card-title-text">Meet the Human Eye</span>
+        </div>
+        <div class="overview-slide-card" data-slide="4">
+          <span class="card-num">SLIDE 04</span>
+          <span class="card-title-text">Controlling the Light</span>
+        </div>
+        <div class="overview-slide-card" data-slide="5">
+          <span class="card-num">SLIDE 05</span>
+          <span class="card-title-text">Focusing the World</span>
+        </div>
+        <div class="overview-slide-card" data-slide="6">
+          <span class="card-num">SLIDE 06</span>
+          <span class="card-title-text">How an Image is Formed</span>
+        </div>
+        <div class="overview-slide-card" data-slide="7">
+          <span class="card-num">SLIDE 07</span>
+          <span class="card-title-text">Rods vs. Cones</span>
+        </div>
+        <div class="overview-slide-card" data-slide="8">
+          <span class="card-num">SLIDE 08</span>
+          <span class="card-title-text">From Eye to Brain</span>
+        </div>
+        <div class="overview-slide-card" data-slide="9">
+          <span class="card-num">SLIDE 09</span>
+          <span class="card-title-text">Common Vision Problems</span>
+        </div>
+        <div class="overview-slide-card" data-slide="10">
+          <span class="card-num">SLIDE 10</span>
+          <span class="card-title-text">The Final Connection</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/presenter.js"></script>
+  <script src="js/scenes/scene01.js"></script>
+  <script src="js/scenes/scene02.js"></script>
+  <script src="js/scenes/scene03.js"></script>
+  <script src="js/scenes/scene04.js"></script>
+  <script src="js/scenes/scene05.js"></script>
+  <script src="js/scenes/scene06.js"></script>
+  <script src="js/scenes/scene07.js"></script>
+  <script src="js/scenes/scene08.js"></script>
+  <script src="js/scenes/scene09.js"></script>
+  <script src="js/scenes/scene10.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

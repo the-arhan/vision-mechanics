@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <radialGradient id="irisGradWarm" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3A6B94"/>
+      <stop offset="45%" stop-color="#5685AC"/>
+      <stop offset="80%" stop-color="#70A99E"/>
+      <stop offset="100%" stop-color="#2D4A66"/>
+    </radialGradient>
+    <radialGradient id="pupilGradWarm" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#2A3B4C"/>
+      <stop offset="100%" stop-color="#121D28"/>
+    </radialGradient>
+    <linearGradient id="rayGradWarm" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5685AC" stop-opacity="0.1"/>
+      <stop offset="70%" stop-color="#5685AC" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFB76B" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#172B42" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Eye Contour Outer Sclera Card -->
+  <g filter="url(#softShadow)">
+    <path d="M 180 300 Q 450 120 720 300 Q 450 480 180 300 Z" fill="#FFFFFF" stroke="#D1D8E0" stroke-width="3"/>
+  </g>
+
+  <!-- Limbus (Iris Border) -->
+  <circle cx="450" cy="300" r="145" fill="url(#irisGradWarm)" stroke="#2D4A66" stroke-width="3"/>
+
+  <!-- Subtle Radial Iris Texture -->
+  <g opacity="0.4" stroke="#FFFFFF" stroke-width="1.2">
+    <line x1="450" y1="300" x2="590.0" y2="300.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="589.2" y2="314.6" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="586.9" y2="329.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="583.1" y2="343.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="577.9" y2="356.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="571.2" y2="370.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="563.3" y2="382.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="554.0" y2="393.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="543.7" y2="404.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="532.3" y2="413.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="520.0" y2="421.2" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="506.9" y2="427.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="493.3" y2="433.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="479.1" y2="436.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="464.6" y2="439.2" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="450.0" y2="440.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="435.4" y2="439.2" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="420.9" y2="436.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="406.7" y2="433.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="393.1" y2="427.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="380.0" y2="421.2" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="367.7" y2="413.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="356.3" y2="404.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="346.0" y2="393.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="336.7" y2="382.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="328.8" y2="370.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="322.1" y2="356.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="316.9" y2="343.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="313.1" y2="329.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="310.8" y2="314.6" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="310.0" y2="300.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="310.8" y2="285.4" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="313.1" y2="270.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="316.9" y2="256.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="322.1" y2="243.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="328.8" y2="230.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="336.7" y2="217.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="346.0" y2="206.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="356.3" y2="196.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="367.7" y2="186.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="380.0" y2="178.8" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="393.1" y2="172.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="406.7" y2="166.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="420.9" y2="163.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="435.4" y2="160.8" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="450.0" y2="160.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="464.6" y2="160.8" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="479.1" y2="163.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="493.3" y2="166.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="506.9" y2="172.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="520.0" y2="178.8" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="532.3" y2="186.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="543.7" y2="196.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="554.0" y2="206.3" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="563.3" y2="217.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="571.2" y2="230.0" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="577.9" y2="243.1" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="583.1" y2="256.7" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="586.9" y2="270.9" stroke-dasharray="2 4"/>
+    <line x1="450" y1="300" x2="589.2" y2="285.4" stroke-dasharray="2 4"/>
+
+  </g>
+
+  <!-- Collarette Ring -->
+  <circle cx="450" cy="300" r="88" fill="none" stroke="#E7F0F6" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.7"/>
+
+  <!-- Pupil -->
+  <circle cx="450" cy="300" r="54" fill="url(#pupilGradWarm)" stroke="#172B42" stroke-width="2"/>
+
+  <!-- Soft Glint / Corneal Light Reflection -->
+  <circle cx="426" cy="276" r="14" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="452" cy="312" r="5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Eyelid Margins (Clean Minimalist Lines) -->
+  <path d="M 160 300 Q 450 100 740 300" fill="none" stroke="#5685AC" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 170 300 Q 450 490 730 300" fill="none" stroke="#9AA8B8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Clean Converging Light Rays -->
+  <g opacity="0.85">
+    <line x1="40" y1="210" x2="450" y2="300" stroke="url(#rayGradWarm)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="30" y1="300" x2="450" y2="300" stroke="url(#rayGradWarm)" stroke-width="3.5"/>
+    <line x1="40" y1="390" x2="450" y2="300" stroke="url(#rayGradWarm)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  </g>
+
+  <!-- Focal Center Highlight -->
+  <circle cx="450" cy="300" r="6" fill="#FFB76B"/>
+</svg>

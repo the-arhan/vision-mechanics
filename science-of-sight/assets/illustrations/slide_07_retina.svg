@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640">
+  
+  <defs>
+    <radialGradient id="cardGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="strongGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="rayGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <linearGradient id="cyanRay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.1"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="amberRay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#FBBF24" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#00F2FE" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="retinaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#EA580C" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+
+  <!-- LEFT PANEL: ROD VS CONE ULTRASTRUCTURE -->
+  <g transform="translate(40, 40)">
+    <rect width="480" height="560" rx="10" fill="#0C1322" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="30" y="35" fill="#38BDF8" font-family="Inter, sans-serif" font-size="15" font-weight="bold" letter-spacing="1">PHOTORECEPTOR SPECIALIZATION</text>
+
+    <!-- ROD DIAGRAM (Scotopic / Monochromatic) at x=130 -->
+    <g transform="translate(130, 80)">
+      <!-- Outer Segment (Cylindrical with stacked discs) -->
+      <rect x="-18" y="0" width="36" height="150" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+      <!-- Stacked Rhodopsin Disc Membranes -->
+      <line x1="-12" y1="15" x2="12" y2="15" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="23" x2="12" y2="23" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="31" x2="12" y2="31" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="39" x2="12" y2="39" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="47" x2="12" y2="47" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="55" x2="12" y2="55" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="63" x2="12" y2="63" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="71" x2="12" y2="71" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="79" x2="12" y2="79" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="87" x2="12" y2="87" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="95" x2="12" y2="95" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="103" x2="12" y2="103" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="111" x2="12" y2="111" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="119" x2="12" y2="119" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="127" x2="12" y2="127" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="135" x2="12" y2="135" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><line x1="-12" y1="143" x2="12" y2="143" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/>
+      <!-- Inner Segment & Mitochondria -->
+      <path d="M -16 150 L -12 210 L 12 210 L 16 150 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- Nucleus -->
+      <circle cx="0" cy="235" r="14" fill="#0369A1" stroke="#38BDF8" stroke-width="1.5"/>
+      <!-- Synaptic Spherule -->
+      <path d="M 0 250 L 0 280 L -8 290 L 8 290 Z" fill="#38BDF8"/>
+
+      <text x="0" y="320" fill="#38BDF8" font-family="Inter, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">ROD CELL</text>
+      <text x="0" y="340" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">~120 Million</text>
+      <text x="0" y="360" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Single-photon sensitivity</text>
+      <text x="0" y="378" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Scotopic / Night vision</text>
+      <text x="0" y="396" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">No colour discrimination</text>
+    </g>
+
+    <!-- CONE DIAGRAM (Photopic / Trichromatic) at x=340 -->
+    <g transform="translate(340, 80)">
+      <!-- Outer Segment (Tapered Conical with invaginations) -->
+      <polygon points="0,0 -22,150 22,150" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+      <!-- Folded Photopsin Membranes (S, M, L) -->
+      <line x1="-3.5000000000000004" y1="25" x2="3.5000000000000004" y2="25" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-4.62" y1="33" x2="4.62" y2="33" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-5.74" y1="41" x2="5.74" y2="41" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-6.86" y1="49" x2="6.86" y2="49" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-7.98" y1="57" x2="7.98" y2="57" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-9.100000000000001" y1="65" x2="9.100000000000001" y2="65" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-10.22" y1="73" x2="10.22" y2="73" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-11.340000000000002" y1="81" x2="11.340000000000002" y2="81" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-12.46" y1="89" x2="12.46" y2="89" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-13.580000000000002" y1="97" x2="13.580000000000002" y2="97" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-14.700000000000001" y1="105" x2="14.700000000000001" y2="105" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-15.820000000000002" y1="113" x2="15.820000000000002" y2="113" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-16.94" y1="121" x2="16.94" y2="121" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-18.060000000000002" y1="129" x2="18.060000000000002" y2="129" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/><line x1="-19.180000000000003" y1="137" x2="19.180000000000003" y2="137" stroke="#FBBF24" stroke-width="1.2" opacity="0.8"/>
+      <!-- Inner Segment -->
+      <path d="M -20 150 L -14 210 L 14 210 L 20 150 Z" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+      <!-- Nucleus -->
+      <circle cx="0" cy="235" r="14" fill="#B45309" stroke="#FBBF24" stroke-width="1.5"/>
+      <!-- Synaptic Pedicle -->
+      <path d="M 0 250 L 0 280 L -15 292 L 15 292 Z" fill="#F59E0B"/>
+
+      <text x="0" y="320" fill="#FBBF24" font-family="Inter, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">CONE CELL</text>
+      <text x="0" y="340" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">~6 Million (Fovea)</text>
+      <text x="0" y="360" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Photopic / Daylight vision</text>
+      <text x="0" y="378" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">RGB Colour (S, M, L Opsin)</text>
+      <text x="0" y="396" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">High spatial acuity</text>
+    </g>
+
+    <!-- Pigment Epithelium Base -->
+    <rect x="30" y="490" width="420" height="45" rx="6" fill="#020617" stroke="#334155" stroke-width="1"/>
+    <text x="240" y="518" fill="#64748B" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Retinal Pigment Epithelium (RPE) — Absorbs stray photons</text>
+  </g>
+
+  <!-- RIGHT PANEL: 3-LAYER RETINAL NEURAL CIRCUITRY -->
+  <g transform="translate(560, 40)">
+    <rect width="500" height="560" rx="10" fill="#0C1322" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="30" y="35" fill="#00F2FE" font-family="Inter, sans-serif" font-size="15" font-weight="bold" letter-spacing="1">SIMPLIFIED NEURAL SIGNAL PATHWAY</text>
+
+    <!-- Incoming Light Direction (Photons traverse layers before reaching outer segments!) -->
+    <g transform="translate(450, 60)">
+      <text x="0" y="0" fill="#00F2FE" font-family="Inter, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">LIGHT</text>
+      <line x1="0" y1="10" x2="0" y2="440" stroke="#00F2FE" stroke-width="2" stroke-dasharray="4 4" opacity="0.6"/>
+      <polygon points="0,450 -5,440 5,440" fill="#00F2FE"/>
+    </g>
+
+    <!-- LAYER 1: PHOTORECEPTORS (Rods & Cones) -->
+    <g transform="translate(50, 420)">
+      <rect x="0" y="0" width="360" height="70" rx="6" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="20" y="28" fill="#FBBF24" font-family="Inter, sans-serif" font-size="13" font-weight="bold">1. PHOTORECEPTOR LAYER</text>
+      <text x="20" y="48" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Rhodopsin/Photopsin isomerizes → Hyperpolarization</text>
+    </g>
+
+    <!-- Vertical Synapse Connectors -->
+    <line x1="150" y1="420" x2="150" y2="350" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="270" y1="420" x2="270" y2="350" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- LAYER 2: INTERNEURONS (Bipolar & Horizontal Cells) -->
+    <g transform="translate(50, 270)">
+      <rect x="0" y="0" width="360" height="80" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+      <text x="20" y="28" fill="#38BDF8" font-family="Inter, sans-serif" font-size="13" font-weight="bold">2. BIPOLAR &amp; HORIZONTAL CELLS</text>
+      <text x="20" y="48" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Process graded potentials &amp; lateral inhibition</text>
+      <text x="20" y="65" fill="#64748B" font-family="Inter, sans-serif" font-size="11">First stage of spatial edge enhancement</text>
+    </g>
+
+    <!-- Vertical Synapse Connectors -->
+    <line x1="150" y1="270" x2="150" y2="200" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="270" y1="270" x2="270" y2="200" stroke="#00F2FE" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- LAYER 3: GANGLION CELLS (Retinal Ganglion Cells - RGCs) -->
+    <g transform="translate(50, 120)">
+      <rect x="0" y="0" width="360" height="80" rx="6" fill="#0F172A" stroke="#00F2FE" stroke-width="2" filter="url(#glow)"/>
+      <text x="20" y="28" fill="#00F2FE" font-family="Inter, sans-serif" font-size="13" font-weight="bold">3. RETINAL GANGLION CELLS (RGCs)</text>
+      <text x="20" y="48" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Generate all-or-none ACTION POTENTIALS</text>
+      <text x="20" y="65" fill="#38BDF8" font-family="Inter, sans-serif" font-size="11">Axons converge to form the OPTIC NERVE</text>
+    </g>
+
+    <!-- OPTIC NERVE FIBER CONVERGENCE -->
+    <g transform="translate(50, 60)">
+      <path d="M 120 60 C 80 30, 40 20, 0 10" fill="none" stroke="#A855F7" stroke-width="3" filter="url(#glow)"/>
+      <text x="130" y="35" fill="#A855F7" font-family="Inter, sans-serif" font-size="12" font-weight="bold">→ Toward Brain via Optic Nerve</text>
+    </g>
+  </g>
+</svg>

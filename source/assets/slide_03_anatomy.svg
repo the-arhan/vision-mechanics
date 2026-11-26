@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680">
+  
+  <defs>
+    <radialGradient id="cardGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="strongGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="rayGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <linearGradient id="cyanRay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.1"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="amberRay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#FBBF24" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#00F2FE" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="retinaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#EA580C" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  
+  <!-- Center Eye at (520, 340) -->
+  <g transform="translate(520, 340)">
+    <!-- Vitreous Chamber Body -->
+    <circle cx="0" cy="0" r="210" fill="#090E1A" stroke="#1E293B" stroke-width="4"/>
+
+    <!-- Sclera (Outer White Protective Coat) -->
+    <path d="M -135 -165 A 214 214 0 1 1 -135 165 L -130 155 A 202 202 0 1 0 -130 -155 Z" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Choroid (Vascular Layer) -->
+    <path d="M -130 -155 A 204 204 0 1 1 -130 155 L -125 145 A 194 194 0 1 0 -125 -145 Z" fill="#1C1917" stroke="#991B1B" stroke-width="1"/>
+
+    <!-- Retina (Neurosensory Photosensitive Inner Layer) -->
+    <path d="M -125 -145 A 195 195 0 1 1 -125 145" fill="none" stroke="url(#retinaGrad)" stroke-width="5" filter="url(#glow)"/>
+
+    <!-- Fovea Centralis (Tiny depression of peak visual acuity) -->
+    <ellipse cx="195" cy="0" rx="4" ry="12" fill="#FBBF24" filter="url(#glow)"/>
+
+    <!-- Optic Disc & Optic Nerve Pathway (Exiting posteriorly at angle) -->
+    <g transform="translate(165, 80) rotate(25)">
+      <path d="M 0 -22 L 140 -28 L 140 28 L 0 22 Z" fill="#0F172A" stroke="#A855F7" stroke-width="2"/>
+      <line x1="20" y1="-12" x2="140" y2="-12" stroke="#00F2FE" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <line x1="20" y1="0" x2="140" y2="0" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <line x1="20" y1="12" x2="140" y2="12" stroke="#00F2FE" stroke-width="1.5" stroke-dasharray="6 4"/>
+    </g>
+
+    <!-- Cornea (Anterior Steep Transparent Dome, 43D Power) -->
+    <path d="M -135 -165 C -260 -120, -290 -40, -290 0 C -290 40, -260 120, -135 165 C -150 110, -165 40, -165 0 C -165 -40, -150 -110, -135 -165 Z" 
+          fill="url(#lensGrad)" stroke="#00F2FE" stroke-width="3" filter="url(#glow)" opacity="0.85"/>
+
+    <!-- Anterior Chamber Aqueous Humor -->
+    <path d="M -165 0 C -165 -60, -145 -120, -135 -150 L -130 -110 C -140 -60, -145 0, -130 110 L -135 150 C -145 120, -165 60, -165 0 Z" fill="#0284C7" opacity="0.15"/>
+
+    <!-- Iris & Pupil (Aperture Diaphragm) -->
+    <!-- Top Iris leaf -->
+    <path d="M -135 -145 L -105 -50 L -115 -50 L -140 -140 Z" fill="#0284C7" stroke="#38BDF8" stroke-width="1.5"/>
+    <circle cx="-105" cy="-50" r="3" fill="#00F2FE" filter="url(#glow)"/>
+    <!-- Bottom Iris leaf -->
+    <path d="M -135 145 L -105 50 L -115 50 L -140 140 Z" fill="#0284C7" stroke="#38BDF8" stroke-width="1.5"/>
+    <circle cx="-105" cy="50" r="3" fill="#00F2FE" filter="url(#glow)"/>
+
+    <!-- Pupil Void between -50 and +50 on y -->
+    <line x1="-105" y1="-48" x2="-105" y2="48" stroke="#00F2FE" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"/>
+
+    <!-- Crystalline Lens (Biconvex Elastic Focus Element, 17D Power) -->
+    <path d="M -90 -75 Q -55 0 -90 75 Q -125 0 -90 -75 Z" fill="url(#lensGrad)" stroke="#00F2FE" stroke-width="2.5" filter="url(#glow)" opacity="0.9"/>
+    <!-- Internal nucleus ring -->
+    <path d="M -90 -45 Q -70 0 -90 45 Q -110 0 -90 -45 Z" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.4"/>
+
+    <!-- Ciliary Body & Zonular Fibers -->
+    <!-- Upper ciliary complex -->
+    <path d="M -135 -145 L -110 -115 L -90 -125 Z" fill="#1E293B" stroke="#00F2FE" stroke-width="1.5"/>
+    <line x1="-110" y1="-115" x2="-90" y2="-75" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <line x1="-100" y1="-120" x2="-85" y2="-70" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <!-- Lower ciliary complex -->
+    <path d="M -135 145 L -110 115 L -90 125 Z" fill="#1E293B" stroke="#00F2FE" stroke-width="1.5"/>
+    <line x1="-110" y1="115" x2="-90" y2="75" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <line x1="-100" y1="120" x2="-85" y2="70" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="2 3"/>
+  </g>
+
+  <!-- ================= ANATOMICAL CALLOUT LABELS ================= -->
+  <!-- 1. CORNEA -->
+  <g transform="translate(180, 160)">
+    <line x1="160" y1="130" x2="60" y2="20" stroke="#00F2FE" stroke-width="1.5"/>
+    <circle cx="270" cy="340" r="5" fill="#00F2FE" filter="url(#glow)"/>
+    <circle cx="60" cy="20" r="3" fill="#FFFFFF"/>
+    <rect x="-140" y="-15" width="200" height="60" rx="6" fill="#0F172A" stroke="#00F2FE" stroke-width="1.5"/>
+    <text x="-125" y="10" fill="#00F2FE" font-family="Inter, sans-serif" font-size="14" font-weight="bold">1. CORNEA</text>
+    <text x="-125" y="28" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">~70% of optical power (43 D)</text>
+  </g>
+
+  <!-- 2. IRIS -->
+  <g transform="translate(320, 90)">
+    <line x1="90" y1="170" x2="30" y2="40" stroke="#38BDF8" stroke-width="1.5"/>
+    <circle cx="410" cy="260" r="5" fill="#38BDF8" filter="url(#glow)"/>
+    <circle cx="30" cy="40" r="3" fill="#FFFFFF"/>
+    <rect x="-110" y="-15" width="170" height="55" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="-95" y="10" fill="#38BDF8" font-family="Inter, sans-serif" font-size="14" font-weight="bold">2. IRIS</text>
+    <text x="-95" y="27" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Controls pupil aperture</text>
+  </g>
+
+  <!-- 3. PUPIL -->
+  <g transform="translate(220, 480)">
+    <line x1="190" y1="-140" x2="40" y2="0" stroke="#00F2FE" stroke-width="1.5"/>
+    <circle cx="415" cy="340" r="5" fill="#00F2FE" filter="url(#glow)"/>
+    <circle cx="40" cy="0" r="3" fill="#FFFFFF"/>
+    <rect x="-130" y="-15" width="170" height="55" rx="6" fill="#0F172A" stroke="#00F2FE" stroke-width="1.5"/>
+    <text x="-115" y="10" fill="#00F2FE" font-family="Inter, sans-serif" font-size="14" font-weight="bold">3. PUPIL</text>
+    <text x="-115" y="27" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Regulates photon intake</text>
+  </g>
+
+  <!-- 4. CRYSTALLINE LENS -->
+  <g transform="translate(430, 560)">
+    <line x1="0" y1="-145" x2="-40" y2="-40" stroke="#00F2FE" stroke-width="1.5"/>
+    <circle cx="430" cy="415" r="5" fill="#00F2FE" filter="url(#glow)"/>
+    <circle cx="-40" cy="-40" r="3" fill="#FFFFFF"/>
+    <rect x="-160" y="-25" width="200" height="60" rx="6" fill="#0F172A" stroke="#00F2FE" stroke-width="1.5"/>
+    <text x="-145" y="0" fill="#00F2FE" font-family="Inter, sans-serif" font-size="14" font-weight="bold">4. LENS</text>
+    <text x="-145" y="18" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Dynamic accommodation (17 D)</text>
+  </g>
+
+  <!-- 5. RETINA -->
+  <g transform="translate(850, 150)">
+    <line x1="-160" y1="90" x2="-40" y2="10" stroke="#F59E0B" stroke-width="1.5"/>
+    <circle cx="690" cy="240" r="5" fill="#F59E0B" filter="url(#glow)"/>
+    <circle cx="-40" cy="10" r="3" fill="#FFFFFF"/>
+    <rect x="-20" y="-15" width="200" height="60" rx="6" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="-5" y="10" fill="#F59E0B" font-family="Inter, sans-serif" font-size="14" font-weight="bold">5. RETINA</text>
+    <text x="-5" y="28" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">126M Rods &amp; Cones sensor</text>
+  </g>
+
+  <!-- 6. OPTIC NERVE -->
+  <g transform="translate(880, 480)">
+    <line x1="-150" y1="-60" x2="-40" y2="0" stroke="#A855F7" stroke-width="1.5"/>
+    <circle cx="730" cy="420" r="5" fill="#A855F7" filter="url(#glow)"/>
+    <circle cx="-40" cy="0" r="3" fill="#FFFFFF"/>
+    <rect x="-20" y="-15" width="200" height="60" rx="6" fill="#0F172A" stroke="#A855F7" stroke-width="1.5"/>
+    <text x="-5" y="10" fill="#A855F7" font-family="Inter, sans-serif" font-size="14" font-weight="bold">6. OPTIC NERVE</text>
+    <text x="-5" y="28" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">1.2M ganglion axons to brain</text>
+  </g>
+</svg>

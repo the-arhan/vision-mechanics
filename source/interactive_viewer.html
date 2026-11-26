@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Mechanics: The Science of Sight — Interactive Presentation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #05070B;
+    color: #F8FAFC;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+    user-select: none;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Presentation Stage: 16:9 Aspect Ratio */
+  #presentation-container {
+    position: relative;
+    width: 96vw;
+    max-width: 177.78vh; /* 16:9 aspect ratio */
+    height: 54vw;
+    max-height: 90vh;
+    background: #07090E;
+    border: 1px solid #1E293B;
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 242, 254, 0.05);
+    overflow: hidden;
+  }
+
+  .slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+  }
+
+  /* Interactive Hotspot Overlay System */
+  .hotspot-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+  }
+
+  /* Floating UI Controls */
+  #speaker-notes-drawer {
+    position: absolute;
+    bottom: 70px;
+    left: 40px;
+    right: 40px;
+    max-height: 220px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid #00F2FE;
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(16px);
+    display: none;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  #speaker-notes-drawer.open {
+    display: block;
+    animation: slideUp 0.25s ease-out;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #1E293B;
+    padding-bottom: 8px;
+  }
+  .notes-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #00F2FE;
+  }
+  .notes-time {
+    font-size: 11px;
+    color: #F59E0B;
+    font-weight: 700;
+  }
+  .notes-body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #E2E8F0;
+  }
+
+  /* Top HUD Bar */
+  .hud-top {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    display: flex;
+    gap: 12px;
+    z-index: 50;
+  }
+  .hud-btn {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #334155;
+    color: #94A3B8;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hud-btn:hover {
+    color: #00F2FE;
+    border-color: #00F2FE;
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+  }
+  .hud-btn.active {
+    background: rgba(0, 242, 254, 0.15);
+    color: #00F2FE;
+    border-color: #00F2FE;
+  }
+
+  /* Interactive Hotspot Buttons */
+  .interactive-zone {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .interactive-zone:hover {
+    background: rgba(0, 242, 254, 0.15);
+    outline: 2px solid #00F2FE;
+    border-radius: 8px;
+  }
+
+  /* Bottom Clickable Navigation Bar */
+  .bottom-nav-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+  }
+  .nav-clickable-pills {
+    display: flex;
+    gap: 8px;
+    margin: 0 auto;
+  }
+  .clickable-pill {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(13, 21, 37, 0.9);
+    border: 1px solid #1E293B;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748B;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .clickable-pill:hover {
+    color: #00F2FE;
+    border-color: #00F2FE;
+    transform: translateY(-2px);
+  }
+  .clickable-pill.active {
+    background: #00F2FE;
+    color: #000000;
+    border-color: #00F2FE;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+  }
+  .nav-btn {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #1E293B;
+    color: #38BDF8;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover {
+    background: #00F2FE;
+    color: #000000;
+    border-color: #00F2FE;
+  }
+
+  /* Keyboard shortcut legend */
+  .legend {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #64748B;
+    display: flex;
+    gap: 20px;
+  }
+  .legend kbd {
+    background: #1E293B;
+    color: #94A3B8;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    border: 1px solid #334155;
+  }
+</style>
+</head>
+<body>
+
+<div id="presentation-container">
+  <!-- Slide Image -->
+  <img id="current-slide" class="slide-img" src="../preview/slide_01.png" alt="Slide Preview">
+
+  <!-- Interactive Hotspot Overlay -->
+  <div id="hotspots" class="hotspot-layer"></div>
+
+  <!-- Top HUD Bar -->
+  <div class="hud-top">
+    <button id="btn-notes" class="hud-btn" onclick="toggleNotes()">[N] SPEAKER SCRIPT</button>
+    <button id="btn-fullscreen" class="hud-btn" onclick="toggleFullscreen()">[F] FULLSCREEN</button>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <div id="speaker-notes-drawer">
+    <div class="notes-header">
+      <div id="notes-tag" class="notes-tag">SLIDE 01 SCRIPT // ~30 SECONDS</div>
+      <div id="notes-cadence" class="notes-time">TARGET PACING: 125 WPM</div>
+    </div>
+    <div id="notes-body" class="notes-body"></div>
+  </div>
+
+  <!-- Bottom Interactive Clickable Nav Bar -->
+  <div class="bottom-nav-overlay">
+    <div class="nav-btn" onclick="prevSlide()">◀ PREV</div>
+    <div id="nav-pills" class="nav-clickable-pills"></div>
+    <div class="nav-btn" onclick="nextSlide()">NEXT ▶</div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><kbd>←</kbd> <kbd>→</kbd> Navigate Slides</span>
+  <span><kbd>Space</kbd> Next Slide</span>
+  <span><kbd>N</kbd> Toggle Speaker Notes</span>
+  <span><kbd>F</kbd> Toggle Fullscreen</span>
+  <span><kbd>1-9, 0</kbd> Jump Directly to Slide</span>
+</div>
+
+<script>
+const TOTAL_SLIDES = 10;
+let currentSlideIndex = 1;
+
+const notesData = [
+  {
+    tag: "SLIDE 01 — THE SCIENCE OF SIGHT // ~30 SECONDS",
+    text: "Good morning, everyone. Right now, as you look at this screen, trillions of photons are bouncing off surfaces, entering your eyes at the speed of light, and being converted into the vivid conscious image you experience as reality.<br><br>We often treat seeing as an effortless, passive window into the world. But beneath the surface lies one of nature’s most sophisticated engineering marvels: an intricate fusion of precision optical physics, photochemical sensors, and high-speed neural computation.<br><br>Today, let’s explore how the human eye transforms raw light into vision."
+  },
+  {
+    tag: "SLIDE 02 — EVERYTHING BEGINS WITH LIGHT // ~30 SECONDS",
+    text: "Everything begins with light. Outside luminous sources like the sun or lightbulbs, the objects around us don't emit light—they scatter and reflect it.<br><br>When reflected photons radiate toward us, our eyes capture a tiny fraction of that scattered wave. The eye gathers these chaotic rays, bends them into orderly converging cones, and projects them onto a photosensitive biological screen.<br><br>There, light dies as a wave and is reborn as an electrical code, flashing straight to the brain."
+  },
+  {
+    tag: "SLIDE 03 — ANATOMY OF THE HUMAN EYE // ~35 SECONDS",
+    text: "Here is our optical system in cross-section.<br><br>Light first encounters the <strong>cornea</strong>, the transparent outer dome providing over seventy percent of the eye's total bending power.<br><br>Next, it passes through the <strong>pupil</strong>, an aperture dynamically sized by the pigmented <strong>iris</strong>.<br><br>Directly behind sits the crystalline <strong>lens</strong>, our dynamic autofocus element.<br><br>Once focused, light traverses the vitreous chamber to strike the <strong>retina</strong>—a dense neurosensory lining that feeds over a million nerve fibers into the <strong>optic nerve</strong>."
+  },
+  {
+    tag: "SLIDE 04 — THE FIRST GATE: CORNEA, IRIS AND PUPIL // ~30 SECONDS",
+    text: "The cornea and iris act as the eye's intelligent gatekeepers.<br><br>In bright sunlight, circular sphincter muscles contract, narrowing the pupil down to about two millimeters—a state called <strong>miosis</strong>. This shields sensitive photoreceptors from bleaching and sharpens our depth of field.<br><br>In dim twilight, radial dilator muscles pull outward, opening the pupil up to eight millimeters—<strong>mydriasis</strong>—maximizing every stray photon.<br><br>It is an involuntary, biological aperture control operating in milliseconds."
+  },
+  {
+    tag: "SLIDE 05 — THE EYE'S NATURAL LENS // ~35 SECONDS",
+    text: "Unlike a glass camera lens, which must physically move forward and backward to focus, the human crystalline lens shifts its optical power by changing its physical shape. This is <strong>accommodation</strong>.<br><br>For distant horizons, the ring-like ciliary muscle relaxes, pulling suspensory zonular fibers taut and flattening the lens into a low-power twenty-diopter profile.<br><br>But when you glance down at your phone, the ciliary muscle contracts, zonular tension slackens, and the elastic lens rebounds into a steep, rounded shape—adding thirteen diopters of focusing power almost instantly."
+  },
+  {
+    tag: "SLIDE 06 — THE MOMENT OF IMAGE FORMATION // ~35 SECONDS",
+    text: "Here is the moment of image formation.<br><br>Working together, the cornea and lens provide roughly sixty diopters of refractive power. Because incoming rays from the top and bottom of an object cross at the nodal center, the image cast across the curved retina is physically <strong>real, inverted, and reduced</strong>.<br><br>Every person in this room is currently projecting an upside-down, miniature version of me onto the back of their eyes.<br><br>But our visual journey doesn't end as an image—it must become data."
+  },
+  {
+    tag: "SLIDE 07 — THE RETINA: WHERE LIGHT BECOMES SIGNALS // ~35 SECONDS",
+    text: "The retina houses one hundred and twenty-six million photoreceptors divided into two distinct classes.<br><br>Over a hundred and twenty million <strong>rods</strong> operate in scotopic dim light; they cannot distinguish color, but can detect a single photon.<br><br>Clustered tightly at the central fovea are six million <strong>cones</strong>, operating in daylight and tuned across red, green, and blue wavelengths to deliver high-resolution color.<br><br>When photons strike these pigments, they trigger a molecular cascade, passing through bipolar interneurons to retinal ganglion cells, firing action potentials toward the brain."
+  },
+  {
+    tag: "SLIDE 08 — FROM EYE TO BRAIN // ~35 SECONDS",
+    text: "Signals exit along the optic nerves and meet at the <strong>optic chiasm</strong>, where nasal fibers cross over so that each brain hemisphere processes the opposite half of your visual field.<br><br>After relaying through the thalamus, signals sweep back to the <strong>primary visual cortex</strong> in the occipital lobe.<br><br>Notice a critical scientific insight: the brain doesn't just mechanically flip an image right-side up. It deconstructs the electrical impulses into orientation, motion, color, and depth, actively reconstructing our visual experience."
+  },
+  {
+    tag: "SLIDE 09 — WHEN VISION DOESN'T WORK PERFECTLY // ~35 SECONDS",
+    text: "In <strong>myopia</strong>, or nearsightedness, an elongated eye causes light to focus in front of the retina; concave diverging lenses push the focal point back.<br><br>In <strong>hyperopia</strong>, light focuses behind the retina; convex converging lenses restore sharp focus.<br><br>And in <strong>color deficiency</strong>, genetic variations alter cone photopigments, shifting how wavelengths overlap.<br><br>Fortunately, modern optics allows us to correct and restore clear sight with pinpoint precision."
+  },
+  {
+    tag: "SLIDE 10 — THE FINAL CONNECTION // ~30 SECONDS",
+    text: "<strong>Light enters. The eye translates. The brain perceives.</strong><br><br>Vision is not simply a camera snapping pictures. It is a seamless, real-time collaboration between the laws of optics, cellular photochemistry, and cortical neurobiology.<br><br>In less than a tenth of a second, an ocean of invisible light becomes the conscious, colorful universe you experience right now.<br><br>Thank you very much, and I welcome any questions."
+  }
+];
+
+function initNav() {
+  const container = document.getElementById('nav-pills');
+  container.innerHTML = '';
+  for (let i = 1; i <= TOTAL_SLIDES; i++) {
+    const pill = document.createElement('div');
+    pill.className = `clickable-pill ${i === currentSlideIndex ? 'active' : ''}`;
+    pill.textContent = i < 10 ? `0${i}` : `${i}`;
+    pill.onclick = () => goToSlide(i);
+    container.appendChild(pill);
+  }
+}
+
+function updateSlide() {
+  const numStr = currentSlideIndex < 10 ? `0${currentSlideIndex}` : `${currentSlideIndex}`;
+  const imgEl = document.getElementById('current-slide');
+  imgEl.src = `../preview/slide_${numStr}.png`;
+
+  // Update pills
+  const pills = document.querySelectorAll('.clickable-pill');
+  pills.forEach((p, idx) => {
+    p.classList.toggle('active', (idx + 1) === currentSlideIndex);
+  });
+
+  // Update speaker notes
+  const note = notesData[currentSlideIndex - 1];
+  document.getElementById('notes-tag').textContent = note.tag;
+  document.getElementById('notes-body').innerHTML = note.text;
+
+  setupSlideHotspots();
+}
+
+function setupSlideHotspots() {
+  const layer = document.getElementById('hotspots');
+  layer.innerHTML = '';
+
+  // Slide 4: Interactive Dark / Bright Buttons
+  if (currentSlideIndex === 4) {
+    const darkBtn = document.createElement('div');
+    darkBtn.className = 'interactive-zone';
+    darkBtn.style.top = '27%';
+    darkBtn.style.right = '6%';
+    darkBtn.style.width = '26%';
+    darkBtn.style.height = '6%';
+    darkBtn.title = 'Click to demonstrate Pupil Dilation (Mydriasis)';
+    darkBtn.onclick = () => alert('Pupil Dilation (Mydriasis) active: Radial dilator pupillae contracts, expanding aperture to 7.5mm for scotopic photon gathering.');
+    layer.appendChild(darkBtn);
+
+    const brightBtn = document.createElement('div');
+    brightBtn.className = 'interactive-zone';
+    brightBtn.style.top = '34%';
+    brightBtn.style.right = '6%';
+    brightBtn.style.width = '26%';
+    brightBtn.style.height = '6%';
+    brightBtn.title = 'Click to demonstrate Pupil Constriction (Miosis)';
+    brightBtn.onclick = () => alert('Pupil Constriction (Miosis) active: Circular sphincter pupillae contracts, reducing aperture to 2.5mm to increase depth of field.');
+    layer.appendChild(brightBtn);
+  }
+
+  // Slide 1: Action button to slide 2
+  if (currentSlideIndex === 1) {
+    const btn = document.createElement('div');
+    btn.className = 'interactive-zone';
+    btn.style.top = '52%';
+    btn.style.left = '4%';
+    btn.style.width = '18%';
+    btn.style.height = '6%';
+    btn.title = 'Begin Exploration';
+    btn.onclick = () => goToSlide(2);
+    layer.appendChild(btn);
+  }
+
+  // Slide 10: Restart button to slide 1
+  if (currentSlideIndex === 10) {
+    const btn = document.createElement('div');
+    btn.className = 'interactive-zone';
+    btn.style.top = '56%';
+    btn.style.right = '6%';
+    btn.style.width = '25%';
+    btn.style.height = '5%';
+    btn.title = 'Restart Presentation';
+    btn.onclick = () => goToSlide(1);
+    layer.appendChild(btn);
+  }
+}
+
+function goToSlide(index) {
+  if (index >= 1 && index <= TOTAL_SLIDES) {
+    currentSlideIndex = index;
+    updateSlide();
+  }
+}
+
+function nextSlide() {
+  if (currentSlideIndex < TOTAL_SLIDES) {
+    goToSlide(currentSlideIndex + 1);
+  }
+}
+
+function prevSlide() {
+  if (currentSlideIndex > 1) {
+    goToSlide(currentSlideIndex - 1);
+  }
+}
+
+function toggleNotes() {
+  const drawer = document.getElementById('speaker-notes-drawer');
+  const btn = document.getElementById('btn-notes');
+  drawer.classList.toggle('open');
+  btn.classList.toggle('active');
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+    e.preventDefault();
+    nextSlide();
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    prevSlide();
+  } else if (e.key.toLowerCase() === 'n') {
+    toggleNotes();
+  } else if (e.key.toLowerCase() === 'f') {
+    toggleFullscreen();
+  } else if (e.key >= '1' && e.key <= '9') {
+    goToSlide(parseInt(e.key, 10));
+  } else if (e.key === '0') {
+    goToSlide(10);
+  }
+});
+
+// Initialize on page load
+initNav();
+updateSlide();
+</script>
+</body>
+</html>
+

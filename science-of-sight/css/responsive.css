@@ -1,0 +1,101 @@
+/* ==========================================================================
+   THE SCIENCE OF SIGHT — RESPONSIVE STYLESHEET
+   1920x1080 Projector standard, laptop scaling (1366x768), and accessibility
+   ========================================================================== */
+
+/* Standard 16:9 Display Scaling (1920x1080 Default) */
+@media screen and (min-width: 1920px) {
+  :root {
+    --hud-height: 72px;
+    --nav-bar-height: 84px;
+  }
+  .scene {
+    padding: 24px 6vw;
+  }
+}
+
+/* Medium Laptops (1366x768 - 1440x900) */
+@media screen and (max-width: 1440px) {
+  :root {
+    --hud-height: 56px;
+    --nav-bar-height: 72px;
+  }
+  .scene {
+    padding: 16px 5vw;
+  }
+  .scene-title-xl {
+    font-size: 42px;
+  }
+  .scene-title-lg {
+    font-size: 28px;
+  }
+  #scene-02-canvas,
+  #scene-03-visual-wrap,
+  #pupil-canvas-wrap,
+  #lens-sim-canvas,
+  #ray-tracing-canvas,
+  #retina-micro-canvas,
+  #pathway-svg-wrap,
+  #conditions-canvas {
+    height: 420px;
+  }
+  .glass-panel {
+    padding: 16px 20px;
+  }
+  .stat-value {
+    font-size: 22px;
+  }
+}
+
+/* Smaller Desktop & Tablets (Landscape) */
+@media screen and (max-width: 1024px) {
+  .scene-layout-hero,
+  .scene-layout-split {
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding-top: 60px;
+    padding-bottom: 80px;
+  }
+  .scene-left-col,
+  .scene-right-col,
+  .scene-left-col.wide,
+  .scene-right-col.visual {
+    flex: none;
+    width: 100%;
+  }
+  #scene-01-canvas-container,
+  #scene-02-canvas,
+  #scene-03-visual-wrap,
+  #pupil-canvas-wrap,
+  #lens-sim-canvas,
+  #ray-tracing-canvas,
+  #retina-micro-canvas,
+  #pathway-svg-wrap,
+  #conditions-canvas {
+    height: 320px;
+  }
+  .nav-pills {
+    display: none; /* Hide dense pills on small screens, rely on prev/next */
+  }
+  #keyboard-help-toast {
+    display: none;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .scene {
+    transition: none !important;
+    transform: none !important;
+  }
+  #ambient-canvas {
+    display: none;
+  }
+}
+

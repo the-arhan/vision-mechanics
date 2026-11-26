@@ -1,0 +1,819 @@
+/* ==========================================================================
+   THE SCIENCE OF SIGHT — SCENES STYLESHEET
+   Clean Educational Editorial Layouts & Touchscreen Interaction Controls
+   ========================================================================== */
+
+/* Shared Two-Column Layouts */
+.scene-layout-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  gap: 4vw;
+}
+
+.scene-layout-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  gap: 4vw;
+}
+
+.scene-left-col {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.scene-left-col.visual-container {
+  flex: 1.4;
+  height: 100%;
+  max-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.scene-right-col {
+  flex: 1.0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.scene-right-col.visual-container {
+  flex: 1.3;
+  height: 100%;
+  max-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Typography Hierarchy */
+.scene-topic-badge {
+  display: inline-block;
+  font-family: var(--font-editorial);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.scene-heading-xl {
+  font-family: var(--font-editorial);
+  font-size: clamp(34px, 3.6vw, 54px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.scene-heading-lg {
+  font-family: var(--font-editorial);
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.scene-lead-p {
+  font-size: clamp(15px, 1.15vw, 18px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 620px;
+}
+
+/* Editorial Content Cards */
+.editorial-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 22px 26px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.editorial-card.highlight {
+  background: var(--bg-highlight);
+  border-color: var(--accent-primary);
+}
+
+.card-label {
+  font-family: var(--font-editorial);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+/* Primary Touch Action Button (Start, Restart) */
+.btn-touch-primary {
+  min-height: 60px;
+  min-width: 220px;
+  padding: 16px 36px;
+  border-radius: 14px;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-family: var(--font-editorial);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  transition: all var(--transition-fast);
+}
+
+.btn-touch-primary:active {
+  transform: scale(0.97);
+  background: var(--accent-dark);
+}
+
+/* ==========================================================================
+   SCENE 01: THE SCIENCE OF SIGHT
+   ========================================================================== */
+#scene-01-svg-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#scene-01-svg-wrap img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.opening-question-box {
+  background: var(--bg-highlight);
+  border-left: 4px solid var(--accent-primary);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SCENE 02: HOW VISION BEGINS
+   ========================================================================== */
+.vision-flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.flow-step-card {
+  min-height: 64px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.flow-step-card:active, .flow-step-card.active {
+  background: var(--bg-highlight);
+  border-color: var(--accent-primary);
+  transform: translateX(4px);
+}
+
+.step-badge {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-step-card.active .step-badge {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.step-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   SCENE 03: MEET THE HUMAN EYE (MAJOR OVERHAUL)
+   2-Column Layout: Left Large Anatomy SVG, Right 6 Clean Structure Cards
+   ========================================================================== */
+#scene-03-svg-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#scene-03-svg-container svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.anatomy-list-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.anatomy-structure-item {
+  min-height: 60px;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.anatomy-structure-item:active {
+  transform: scale(0.98);
+}
+
+.anatomy-structure-item.active {
+  background: var(--bg-highlight);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.struct-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.struct-num {
+  font-family: var(--font-editorial);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.struct-title {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.struct-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.anatomy-touch-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-touch-secondary {
+  min-height: 52px;
+  flex: 1;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.btn-touch-secondary:active {
+  background: var(--bg-highlight);
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   SCENE 04: CONTROLLING THE LIGHT (PUPIL SIMULATOR)
+   ========================================================================== */
+#pupil-canvas-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#pupil-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pupil-env-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.touch-toggle-card {
+  min-height: 70px;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.touch-toggle-card:active {
+  transform: scale(0.97);
+}
+
+.touch-toggle-card.active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.touch-toggle-card.bright-mode.active {
+  background: #E07A5F;
+  border-color: #E07A5F;
+}
+
+.toggle-subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SCENE 05: FOCUSING THE WORLD (ACCOMMODATION)
+   ========================================================================== */
+#lens-sim-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+.focus-touch-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.focus-preset-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.touch-preset-btn {
+  min-height: 60px;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: var(--font-editorial);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all var(--transition-fast);
+}
+
+.touch-preset-btn:active {
+  transform: scale(0.97);
+}
+
+.touch-preset-btn.active {
+  background: var(--bg-highlight);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.touch-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.slider-label-editorial {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-editorial);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.touch-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--border-medium);
+  outline: none;
+  cursor: pointer;
+}
+
+.touch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 3px solid #FFFFFF;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   SCENE 06: HOW AN IMAGE IS FORMED (RAY OPTICS)
+   ========================================================================== */
+#ray-tracing-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+.optical-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.optical-point-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  line-height: 1.45;
+  box-shadow: var(--shadow-sm);
+}
+
+.optical-point-card strong {
+  color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   SCENE 07: THE RETINA: DETECTING LIGHT
+   ========================================================================== */
+#retina-micro-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+.photoreceptor-touch-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.cell-tab-btn {
+  min-height: 64px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: all var(--transition-fast);
+}
+
+.cell-tab-btn:active {
+  transform: scale(0.97);
+}
+
+.cell-tab-btn.active {
+  background: var(--bg-highlight);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   SCENE 08: FROM EYE TO BRAIN (MAJOR OVERHAUL)
+   3-Stage Simplified Sequence: Eye -> Signal -> Brain + Play Process Button
+   ========================================================================== */
+#scene-08-svg-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#scene-08-svg-container svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.brain-stages-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.brain-stage-touch-card {
+  min-height: 68px;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brain-stage-touch-card:active {
+  transform: scale(0.98);
+}
+
+.brain-stage-touch-card.active {
+  background: var(--bg-highlight);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.brain-stage-badge {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brain-stage-touch-card.active .brain-stage-badge {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.brain-stage-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.brain-stage-heading {
+  font-family: var(--font-editorial);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.brain-stage-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.btn-play-process {
+  min-height: 56px;
+  border-radius: 12px;
+  background: var(--accent-secondary);
+  color: #FFFFFF;
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.btn-play-process:active {
+  transform: scale(0.97);
+  background: #55877E;
+}
+
+/* ==========================================================================
+   SCENE 09: COMMON VISION PROBLEMS
+   ========================================================================== */
+#conditions-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+.condition-touch-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cond-tab-btn {
+  min-height: 56px;
+  border-radius: 10px;
+  padding: 10px;
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.cond-tab-btn:active {
+  transform: scale(0.97);
+}
+
+.cond-tab-btn.active {
+  background: var(--bg-highlight);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.lens-toggle-bar {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-highlight);
+  border: 1px solid var(--accent-primary);
+  border-radius: 12px;
+  margin-top: 14px;
+}
+
+.btn-toggle-lens-action {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-family: var(--font-editorial);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-toggle-lens-action:active {
+  transform: scale(0.96);
+  background: var(--accent-dark);
+}
+
+/* ==========================================================================
+   SCENE 10: THE COMPLETE PROCESS (SUMMARY & CONCLUSION)
+   ========================================================================== */
+.summary-flow-chain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  margin-bottom: 24px;
+}
+
+.flow-node-item {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-editorial);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.flow-node-arrow {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.closing-statement-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-primary);
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+  margin-top: 14px;
+}
+
+.closing-quote-text {
+  font-family: var(--font-editorial);
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.closing-tagline {
+  font-size: 15px;
+  color: var(--accent-primary);
+  font-weight: 600;
+}

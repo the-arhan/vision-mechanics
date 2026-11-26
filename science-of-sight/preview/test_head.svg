@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 560" width="850" height="560">
+  <rect width="850" height="560" fill="#FFFFFF"/>
+  <g transform="translate(150, 40)">
+    <!-- Realistic Human Head Profile Facing Left -->
+    <path d="M 145 440 
+             C 145 375, 135 340, 115 320 
+             C 95 320, 75 308, 68 290 
+             C 66 280, 72 274, 76 268 
+             C 80 262, 74 254, 64 254 
+             C 56 254, 68 244, 75 238 
+             C 78 230, 68 222, 54 212 
+             C 42 202, 40 190, 52 182 
+             C 66 174, 82 168, 85 152 
+             C 88 136, 82 115, 92 85 
+             C 108 40, 160 5, 240 5 
+             C 330 5, 415 40, 445 115 
+             C 475 180, 465 265, 430 325 
+             C 395 375, 370 405, 360 440 Z" 
+          fill="#F7F9FB" stroke="#5685AC" stroke-width="2.5" stroke-linejoin="round"/>
+    
+    <!-- Realistic Ear Outline -->
+    <path d="M 265 200 C 278 185, 298 185, 305 200 C 312 215, 310 240, 298 255 C 288 268, 275 265, 270 250" 
+          fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Brain Contour -->
+    <path id="svg-brain-contour" d="M 125 140 
+             C 115 95, 155 35, 235 25 
+             C 315 15, 395 35, 420 115 
+             C 440 170, 430 235, 400 265 
+             C 370 295, 305 310, 245 300 
+             C 200 290, 180 255, 160 245 
+             C 135 230, 128 185, 125 140 Z" 
+          fill="#EEF3F8" stroke="#CBD5E1" stroke-width="2"/>
+
+    <!-- Brain Sulci / Convolutions (Subtle Academic Texture) -->
+    <path d="M 160 120 Q 200 135, 240 100 Q 280 125, 330 90 Q 380 110, 400 150" fill="none" stroke="#CBD5E1" stroke-width="1.5" opacity="0.7"/>
+    <path d="M 180 170 Q 230 180, 270 150 Q 320 170, 360 140 Q 390 175, 395 210" fill="none" stroke="#CBD5E1" stroke-width="1.5" opacity="0.7"/>
+    <path d="M 210 220 Q 255 210, 290 230 Q 330 215, 360 235" fill="none" stroke="#CBD5E1" stroke-width="1.5" opacity="0.7"/>
+
+    <!-- Cerebellum -->
+    <path d="M 335 250 C 365 245, 390 260, 385 285 C 380 305, 350 310, 325 295 Z" 
+          fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <!-- 1. Eye Naturally Situated in Socket -->
+    <g id="svg-head-eye" transform="translate(85, 165)">
+      <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#5685AC" stroke-width="2.5"/>
+      <!-- Cornea -->
+      <path d="M -14 -17 A 22 22 0 0 0 -14 17" fill="none" stroke="#5685AC" stroke-width="3"/>
+      <!-- Lens -->
+      <ellipse cx="-6" cy="0" rx="3" ry="9" fill="#5685AC"/>
+      <!-- Retina -->
+      <path id="svg-head-retina" d="M 8 -17 A 20 20 0 0 1 8 17" fill="none" stroke="#E07A5F" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 2. The Optic Nerve (Signal Pathway to back of head) -->
+    <path id="svg-head-nerve" d="M 107 165 C 160 165, 200 200, 270 205 C 330 210, 365 235, 390 235" 
+          fill="none" stroke="#70A99E" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6"/>
+
+    <!-- 3. The Visual Cortex (Occipital Lobe at Back of Head) -->
+    <path id="svg-head-cortex" d="M 380 180 C 420 200, 430 235, 415 265 C 390 285, 360 275, 355 245 C 355 215, 368 192, 380 180 Z" 
+          fill="rgba(86, 133, 172, 0.25)" stroke="#5685AC" stroke-width="3"/>
+
+    <!-- Animated Signal Pulse along Optic Nerve -->
+    <circle id="svg-head-signal-pulse" cx="107" cy="165" r="6" fill="#E07A5F">
+      <animate attributeName="cx" values="107; 270; 395" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="165; 205; 235" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

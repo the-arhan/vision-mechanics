@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 560" width="850" height="560">
+  <defs>
+    <filter id="panelShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#172B42" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="corneaGradClean" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#70A99E" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#5685AC" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="lensGradClean" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5685AC" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#E7F0F6" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#5685AC" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas Container -->
+  <rect x="10" y="10" width="830" height="540" rx="16" fill="#FFFFFF" stroke="#E2E5E8" stroke-width="1.5" filter="url(#panelShadow)"/>
+
+  <!-- Centered Cross Section Eye at (410, 280) -->
+  <g transform="translate(410, 280)">
+    
+    <!-- Vitreous Chamber (Inner Gel Body) -->
+    <circle cx="0" cy="0" r="180" fill="#F7F9FB" stroke="#D1D8E0" stroke-width="2"/>
+
+    <!-- Sclera (Outer White Coat) -->
+    <path d="M -115 -140 A 184 184 0 1 1 -115 140 L -110 130 A 172 172 0 1 0 -110 -130 Z" 
+          fill="#ECEFF2" stroke="#CBD5E1" stroke-width="2"/>
+
+    <!-- Choroid (Middle Vascular Layer) -->
+    <path d="M -110 -130 A 172 172 0 1 1 -110 130 L -106 122 A 164 164 0 1 0 -106 -122 Z" 
+          fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+
+    <!-- 5. RETINA (Inner Light-Sensitive Surface - Soft Warm Amber) -->
+    <path id="svg-part-retina" class="anatomy-svg-layer" 
+          d="M -106 -122 A 164 164 0 1 1 -106 122" 
+          fill="none" stroke="#E07A5F" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Fovea Centralis (Peak Acuity Dip) -->
+    <ellipse cx="164" cy="0" rx="4" ry="10" fill="#D97706"/>
+
+    <!-- 6. OPTIC NERVE (Exiting Posteriorly) -->
+    <g id="svg-part-optic-nerve" class="anatomy-svg-layer" transform="translate(138, 65) rotate(25)">
+      <path d="M 0 -20 L 130 -25 L 130 25 L 0 20 Z" fill="#E2E8F0" stroke="#5685AC" stroke-width="2"/>
+      <line x1="20" y1="-10" x2="130" y2="-10" stroke="#70A99E" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="20" y1="0" x2="130" y2="0" stroke="#5685AC" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="20" y1="10" x2="130" y2="10" stroke="#70A99E" stroke-width="2" stroke-dasharray="4 4"/>
+    </g>
+
+    <!-- 1. CORNEA (Anterior Transparent Dome) -->
+    <path id="svg-part-cornea" class="anatomy-svg-layer" 
+          d="M -115 -140 C -225 -100, -250 -35, -250 0 C -250 35, -225 100, -115 140 C -128 95, -140 35, -140 0 C -140 -35, -128 -95, -115 -140 Z" 
+          fill="url(#corneaGradClean)" stroke="#5685AC" stroke-width="3"/>
+
+    <!-- Anterior Chamber (Aqueous Humor) -->
+    <path d="M -140 0 C -140 -50, -125 -100, -115 -125 L -110 -90 C -120 -50, -125 0, -110 90 L -115 125 C -125 100, -140 50, -140 0 Z" fill="#E7F0F6" opacity="0.6"/>
+
+    <!-- 2. IRIS (Top and Bottom Coloured Leaves) -->
+    <g id="svg-part-iris" class="anatomy-svg-layer">
+      <!-- Upper Iris -->
+      <path d="M -115 -125 L -90 -40 L -98 -40 L -120 -120 Z" fill="#5685AC" stroke="#2D4A66" stroke-width="2"/>
+      <!-- Lower Iris -->
+      <path d="M -115 125 L -90 40 L -98 40 L -120 120 Z" fill="#5685AC" stroke="#2D4A66" stroke-width="2"/>
+    </g>
+
+    <!-- 3. PUPIL (Aperture opening between iris leaves) -->
+    <g id="svg-part-pupil" class="anatomy-svg-layer">
+      <line x1="-90" y1="-38" x2="-90" y2="38" stroke="#172B42" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="-90" cy="0" r="5" fill="#172B42"/>
+    </g>
+
+    <!-- 4. CRYSTALLINE LENS (Biconvex Transparent Element) -->
+    <g id="svg-part-lens" class="anatomy-svg-layer">
+      <path d="M -75 -65 Q -45 0 -75 65 Q -105 0 -75 -65 Z" fill="url(#lensGradClean)" stroke="#5685AC" stroke-width="2.5"/>
+      <path d="M -75 -38 Q -58 0 -75 38 Q -92 0 -75 -38 Z" fill="none" stroke="#70A99E" stroke-width="1" opacity="0.6"/>
+    </g>
+
+    <!-- Ciliary Body & Zonules -->
+    <path d="M -115 -125 L -95 -100 L -80 -110 Z" fill="#CBD5E1" stroke="#687789" stroke-width="1.5"/>
+    <line x1="-95" y1="-100" x2="-75" y2="-65" stroke="#9AA8B8" stroke-width="1.2" stroke-dasharray="2 3"/>
+
+    <path d="M -115 125 L -95 100 L -80 110 Z" fill="#CBD5E1" stroke="#687789" stroke-width="1.5"/>
+    <line x1="-95" y1="100" x2="-75" y2="65" stroke="#9AA8B8" stroke-width="1.2" stroke-dasharray="2 3"/>
+
+    <!-- Incoming Demonstrative Light Ray -->
+    <g opacity="0.65">
+      <line x1="-300" y1="-30" x2="-230" y2="-10" stroke="#5685AC" stroke-width="2"/>
+      <line x1="-230" y1="-10" x2="-75" y2="0" stroke="#5685AC" stroke-width="2"/>
+      <line x1="-75" y1="0" x2="164" y2="0" stroke="#E07A5F" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Interactive Callout Pins with Generous Touch Hit Areas -->
+  <!-- 1. Cornea Pin -->
+  <g class="anatomy-pin-group" data-target="cornea" transform="translate(190, 280)">
+    <circle cx="0" cy="0" r="24" fill="transparent" class="touch-hitbox"/>
+    <circle cx="0" cy="0" r="10" fill="#5685AC" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+  </g>
+
+  <!-- 2. Iris Pin -->
+  <g class="anatomy-pin-group" data-target="iris" transform="translate(305, 185)">
+    <circle cx="0" cy="0" r="24" fill="transparent" class="touch-hitbox"/>
+    <circle cx="0" cy="0" r="10" fill="#5685AC" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+  </g>
+
+  <!-- 3. Pupil Pin -->
+  <g class="anatomy-pin-group" data-target="pupil" transform="translate(315, 335)">
+    <circle cx="0" cy="0" r="24" fill="transparent" class="touch-hitbox"/>
+    <circle cx="0" cy="0" r="10" fill="#172B42" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+  </g>
+
+  <!-- 4. Lens Pin -->
+  <g class="anatomy-pin-group" data-target="lens" transform="translate(355, 230)">
+    <circle cx="0" cy="0" r="24" fill="transparent" class="touch-hitbox"/>
+    <circle cx="0" cy="0" r="10" fill="#5685AC" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+  </g>
+
+  <!-- 5. Retina Pin -->
+  <g class="anatomy-pin-group" data-target="retina" transform="translate(565, 210)">
+    <circle cx="0" cy="0" r="24" fill="transparent" class="touch-hitbox"/>
+    <circle cx="0" cy="0" r="10" fill="#E07A5F" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+  </g>
+
+  <!-- 6. Optic Nerve Pin -->
+  <g class="anatomy-pin-group" data-target="optic_nerve" transform="translate(620, 395)">
+    <circle cx="0" cy="0" r="24" fill="transparent" class="touch-hitbox"/>
+    <circle cx="0" cy="0" r="10" fill="#70A99E" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+  </g>
+</svg>

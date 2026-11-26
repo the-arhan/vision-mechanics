@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620">
+  
+  <defs>
+    <radialGradient id="cardGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="strongGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="rayGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <linearGradient id="cyanRay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FE" stop-opacity="0.1"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="amberRay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#FBBF24" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#00F2FE" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="retinaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#EA580C" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+
+  <!-- TOP PANEL: DISTANT VISION (>6 METERS) -->
+  <g transform="translate(40, 30)">
+    <rect width="1000" height="260" rx="10" fill="#0C1322" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="30" y="35" fill="#38BDF8" font-family="Inter, sans-serif" font-size="14" font-weight="bold" letter-spacing="1">DISTANT VISION (OBJECT AT INFINITY &gt; 6m)</text>
+    
+    <!-- Incoming Parallel Rays -->
+    <g filter="url(#rayGlow)">
+      <line x1="40" y1="100" x2="360" y2="100" stroke="url(#cyanRay)" stroke-width="2.5"/>
+      <line x1="40" y1="140" x2="360" y2="140" stroke="url(#cyanRay)" stroke-width="3"/>
+      <line x1="40" y1="180" x2="360" y2="180" stroke="url(#cyanRay)" stroke-width="2.5"/>
+    </g>
+
+    <!-- Flattened Lens System at x=400, y=140 -->
+    <!-- Ciliary Muscle relaxed (wide ring) -->
+    <path d="M 370 50 L 430 50 L 410 75 L 390 75 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+    <path d="M 370 230 L 430 230 L 410 205 L 390 205 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+    
+    <!-- Taut Zonular Fibers (High Tension) -->
+    <line x1="400" y1="75" x2="400" y2="95" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="390" y1="75" x2="395" y2="97" stroke="#38BDF8" stroke-width="1.5"/>
+    <line x1="410" y1="75" x2="405" y2="97" stroke="#38BDF8" stroke-width="1.5"/>
+
+    <line x1="400" y1="205" x2="400" y2="185" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="390" y1="205" x2="395" y2="183" stroke="#38BDF8" stroke-width="1.5"/>
+    <line x1="410" y1="205" x2="405" y2="183" stroke="#38BDF8" stroke-width="1.5"/>
+
+    <!-- Flattened, thin biconvex crystalline lens -->
+    <path d="M 400 95 Q 418 140 400 185 Q 382 140 400 95 Z" fill="url(#lensGrad)" stroke="#00F2FE" stroke-width="2.5" filter="url(#glow)"/>
+
+    <!-- Refracted Converging Rays -->
+    <g filter="url(#rayGlow)">
+      <line x1="408" y1="108" x2="680" y2="140" stroke="url(#cyanRay)" stroke-width="2.5"/>
+      <line x1="412" y1="140" x2="680" y2="140" stroke="url(#cyanRay)" stroke-width="3"/>
+      <line x1="408" y1="172" x2="680" y2="140" stroke="url(#cyanRay)" stroke-width="2.5"/>
+    </g>
+
+    <!-- Retina Plane -->
+    <path d="M 680 80 A 100 100 0 0 1 680 200" fill="none" stroke="#F59E0B" stroke-width="4" filter="url(#glow)"/>
+    <circle cx="680" cy="140" r="5" fill="#FFFFFF" filter="url(#glow)"/>
+
+    <!-- Metrics Column -->
+    <rect x="730" y="40" width="240" height="180" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <text x="750" y="70" fill="#38BDF8" font-family="Inter, sans-serif" font-size="13" font-weight="bold">DYNAMIC METRICS</text>
+    <text x="750" y="98" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Ciliary Muscle: <tspan fill="#38BDF8" font-weight="bold">RELAXED</tspan></text>
+    <text x="750" y="123" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Zonular Fibers: <tspan fill="#FFFFFF" font-weight="bold">TAUT / TENSE</tspan></text>
+    <text x="750" y="148" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Lens Geometry: <tspan fill="#00F2FE">FLAT / THIN</tspan></text>
+    <text x="750" y="173" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Curvature Radius: <tspan fill="#FBBF24">~10.0 mm</tspan></text>
+    <text x="750" y="198" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Optical Power: <tspan fill="#00F2FE" font-weight="bold">~20 Diopters</tspan></text>
+  </g>
+
+  <!-- BOTTOM PANEL: NEAR VISION (<1 METER) -->
+  <g transform="translate(40, 310)">
+    <rect width="1000" height="270" rx="10" fill="#0C1322" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="30" y="35" fill="#00F2FE" font-family="Inter, sans-serif" font-size="14" font-weight="bold" letter-spacing="1">NEAR VISION (READING / CLOSE OBJECT &lt; 1m)</text>
+    
+    <!-- Incoming Divergent Rays from point at (60, 140) -->
+    <circle cx="60" cy="140" r="5" fill="#00F2FE" filter="url(#glow)"/>
+    <g filter="url(#rayGlow)">
+      <line x1="60" y1="140" x2="360" y2="85" stroke="url(#cyanRay)" stroke-width="2.5"/>
+      <line x1="60" y1="140" x2="360" y2="140" stroke="url(#cyanRay)" stroke-width="3"/>
+      <line x1="60" y1="140" x2="360" y2="195" stroke="url(#cyanRay)" stroke-width="2.5"/>
+    </g>
+
+    <!-- Thickened Rounded Lens System at x=400, y=140 -->
+    <!-- Ciliary Muscle contracted (constricts inward toward equator) -->
+    <path d="M 370 65 L 430 65 L 410 88 L 390 88 Z" fill="#0284C7" stroke="#00F2FE" stroke-width="2" filter="url(#glow)"/>
+    <path d="M 370 215 L 430 215 L 410 192 L 390 192 Z" fill="#0284C7" stroke="#00F2FE" stroke-width="2" filter="url(#glow)"/>
+
+    <!-- Slackened Zonular Fibers (Wavy / Low Tension) -->
+    <path d="M 400 88 Q 396 95 400 102" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 2"/>
+    <path d="M 400 192 Q 404 185 400 178" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 2"/>
+
+    <!-- Thickened, highly curved rounded biconvex crystalline lens -->
+    <path d="M 400 102 Q 436 140 400 178 Q 364 140 400 102 Z" fill="url(#lensGrad)" stroke="#00F2FE" stroke-width="3" filter="url(#glow)"/>
+
+    <!-- Strongly Refracted Rays converging on Retina -->
+    <g filter="url(#rayGlow)">
+      <line x1="416" y1="115" x2="680" y2="140" stroke="url(#cyanRay)" stroke-width="2.5"/>
+      <line x1="424" y1="140" x2="680" y2="140" stroke="url(#cyanRay)" stroke-width="3"/>
+      <line x1="416" y1="165" x2="680" y2="140" stroke="url(#cyanRay)" stroke-width="2.5"/>
+    </g>
+
+    <!-- Retina Plane -->
+    <path d="M 680 80 A 100 100 0 0 1 680 200" fill="none" stroke="#F59E0B" stroke-width="4" filter="url(#glow)"/>
+    <circle cx="680" cy="140" r="5" fill="#FFFFFF" filter="url(#glow)"/>
+
+    <!-- Metrics Column -->
+    <rect x="730" y="40" width="240" height="190" rx="6" fill="#0F172A" stroke="#00F2FE" stroke-width="1"/>
+    <text x="750" y="70" fill="#00F2FE" font-family="Inter, sans-serif" font-size="13" font-weight="bold">DYNAMIC METRICS</text>
+    <text x="750" y="98" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Ciliary Muscle: <tspan fill="#00F2FE" font-weight="bold">CONTRACTED</tspan></text>
+    <text x="750" y="123" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Zonular Fibers: <tspan fill="#94A3B8">RELAXED / SLACK</tspan></text>
+    <text x="750" y="148" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Lens Geometry: <tspan fill="#00F2FE" font-weight="bold">ROUNDED / THICK</tspan></text>
+    <text x="750" y="173" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Curvature Radius: <tspan fill="#FBBF24">~5.5 mm</tspan></text>
+    <text x="750" y="198" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12">Optical Power: <tspan fill="#00F2FE" font-weight="bold">~33 Diopters (+13D)</tspan></text>
+  </g>
+</svg>
