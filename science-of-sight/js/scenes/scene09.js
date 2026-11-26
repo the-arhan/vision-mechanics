@@ -1,9 +1,10 @@
 /**
  * scene09.js
- * Scene 09: Common Vision Problems & Optical Correction
- * Interactive Refractive Error Lab:
- * Myopia (concave diverging lens), Hyperopia (convex converging lens),
- * and Color Vision Deficiency.
+ * Scene 09: Common Vision Problems
+ * Equal visual importance for three common conditions:
+ * 1. Myopia (Nearsightedness) — light focuses in front of retina; lens redirects it
+ * 2. Hyperopia (Farsightedness) — light focuses behind retina; lens redirects it
+ * 3. Colour Vision Deficiency — respectful comparison of how colours may be harder to distinguish
  */
 
 class Scene09 {
@@ -12,8 +13,9 @@ class Scene09 {
     this.ctx = null;
     this.animId = null;
     this.isActive = false;
-    this.condition = 'myopia'; // 'myopia', 'hyperopia', 'color'
+    this.condition = 'myopia';
     this.hasCorrectiveLens = false;
+    this.simulateDeficiency = false;
     this.time = 0;
   }
 
@@ -25,7 +27,6 @@ class Scene09 {
 
     window.addEventListener('resize', () => this.resize());
 
-    // Tab buttons for conditions
     const tabBtns = document.querySelectorAll('.cond-tab-btn, .condition-tab-btn');
     tabBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -35,12 +36,17 @@ class Scene09 {
       });
     });
 
-    // Toggle Corrective Lens button
     const btnLens = document.getElementById('btn-toggle-lens');
     if (btnLens) {
       btnLens.addEventListener('click', (e) => {
         e.stopPropagation();
-        this.toggleCorrectiveLens();
+        if (this.condition === 'color') {
+          this.simulateDeficiency = !this.simulateDeficiency;
+          btnLens.textContent = this.simulateDeficiency ? 'SHOW TYPICAL VIEW' : 'SHOW EXAMPLE VIEW';
+          if (window.soundEngine) window.soundEngine.playClick();
+        } else {
+          this.toggleCorrectiveLens();
+        }
       });
     }
   }
@@ -57,6 +63,7 @@ class Scene09 {
   setCondition(cond) {
     this.condition = cond;
     this.hasCorrectiveLens = false;
+    this.simulateDeficiency = false;
 
     const tabBtns = document.querySelectorAll('.cond-tab-btn, .condition-tab-btn');
     tabBtns.forEach(b => {
@@ -64,16 +71,22 @@ class Scene09 {
     });
 
     const lensBtn = document.getElementById('btn-toggle-lens');
-    if (lensBtn) lensBtn.textContent = 'APPLY CORRECTIVE LENS';
+    const lensBarLabel = document.getElementById('lens-bar-label');
+    if (lensBtn) {
+      lensBtn.textContent = cond === 'color' ? 'SHOW EXAMPLE VIEW' : 'APPLY CORRECTIVE LENS';
+    }
+    if (lensBarLabel) {
+      lensBarLabel.textContent = cond === 'color' ? 'COLOUR COMPARISON' : 'CORRECTIVE LENS';
+    }
 
     const elDesc = document.getElementById('condition-summary-desc');
     if (elDesc) {
       if (cond === 'myopia') {
-        elDesc.innerHTML = "<strong>MYOPIA (NEARSIGHTEDNESS):</strong> The eyeball is slightly too long, causing light to focus <em>in front of</em> the retina. Distant objects look blurry. Corrected with a <strong>concave (diverging)</strong> lens that pushes the focal point back onto the retina.";
+        elDesc.innerHTML = "<strong>MYOPIA — NEARSIGHTEDNESS:</strong> Nearby objects appear clearer than distant objects. Incoming light focuses <em>in front of</em> the retina. A corrective lens spreads the light slightly so it lands on the retina.";
       } else if (cond === 'hyperopia') {
-        elDesc.innerHTML = "<strong>HYPEROPIA (FARSIGHTEDNESS):</strong> The eyeball is slightly too short, causing light to focus <em>behind</em> the retina. Close-up reading is blurry. Corrected with a <strong>convex (converging)</strong> lens that pulls the focal point forward.";
+        elDesc.innerHTML = "<strong>HYPEROPIA — FARSIGHTEDNESS:</strong> Nearby objects can be harder to focus on. Light focuses <em>behind</em> the retina. A corrective lens bends the light inward sooner so it lands on the retina.";
       } else {
-        elDesc.innerHTML = "<strong>COLOR VISION DEFICIENCY:</strong> One or more types of cone photopigments are missing or altered. Most commonly, red and green cones have overlapping spectral sensitivities, making reds and greens hard to distinguish.";
+        elDesc.innerHTML = "<strong>COLOUR VISION DEFICIENCY:</strong> Some colours can be difficult to distinguish from one another. People experience colour vision deficiency in different ways depending on which light-sensitive cones are affected.";
       }
     }
 
@@ -129,12 +142,11 @@ class Scene09 {
     const eyeCenterX = w * 0.56;
     const isMyopia = this.condition === 'myopia';
 
-    // Eyeball Shape (Elongated for Myopia, Shortened for Hyperopia)
     const eyeRadiusX = isMyopia ? 175 : 135;
     const eyeRadiusY = 145;
     const retinaX = eyeCenterX + eyeRadiusX;
 
-    // Optical Axis
+    // Center Guide Line
     ctx.save();
     ctx.strokeStyle = '#CBD5E1';
     ctx.lineWidth = 1.5;
@@ -145,7 +157,7 @@ class Scene09 {
     ctx.stroke();
     ctx.restore();
 
-    // Sclera / Eyeball Outline
+    // Eyeball
     ctx.save();
     ctx.beginPath();
     ctx.ellipse(eyeCenterX, cy, eyeRadiusX, eyeRadiusY, 0, 0, Math.PI * 2);
@@ -155,27 +167,28 @@ class Scene09 {
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
-    // Cornea Dome
+    // Cornea
     ctx.beginPath();
     ctx.arc(eyeCenterX - eyeRadiusX + 25, cy, 115, Math.PI * 0.78, Math.PI * 1.22);
     ctx.strokeStyle = '#5685AC';
     ctx.lineWidth = 3.5;
     ctx.stroke();
 
-    // Retina Surface (Amber arc)
+    // Retina hugging the inner back wall of the eyeball
     ctx.beginPath();
-    ctx.arc(eyeCenterX - 20, cy, eyeRadiusX + 20, -Math.PI * 0.28, Math.PI * 0.28);
+    ctx.ellipse(eyeCenterX, cy, eyeRadiusX - 6, eyeRadiusY - 6, 0, -Math.PI * 0.32, Math.PI * 0.32);
     ctx.strokeStyle = '#E07A5F';
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 5.5;
+    ctx.lineCap = 'round';
     ctx.stroke();
 
     ctx.font = 'bold 12px Manrope, Inter, sans-serif';
     ctx.fillStyle = '#E07A5F';
     ctx.textAlign = 'center';
-    ctx.fillText('RETINA', retinaX - 10, cy - 80);
+    ctx.fillText('RETINA', retinaX + 18, cy - 92);
     ctx.restore();
 
-    // Natural Lens inside Eye
+    // Eye Lens
     const lensX = eyeCenterX - eyeRadiusX + 70;
     ctx.save();
     ctx.beginPath();
@@ -187,7 +200,7 @@ class Scene09 {
     ctx.stroke();
     ctx.restore();
 
-    // Corrective Glasses Lens (if active)
+    // Corrective Lens
     const glassesX = lensX - 100;
     if (this.hasCorrectiveLens) {
       ctx.save();
@@ -196,7 +209,6 @@ class Scene09 {
       ctx.fillStyle = 'rgba(231, 240, 246, 0.7)';
 
       if (isMyopia) {
-        // Concave Diverging Lens
         ctx.beginPath();
         ctx.moveTo(glassesX - 10, cy - 65);
         ctx.quadraticCurveTo(glassesX + 4, cy, glassesX - 10, cy + 65);
@@ -205,13 +217,7 @@ class Scene09 {
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-
-        ctx.font = 'bold 11px Manrope, Inter, sans-serif';
-        ctx.fillStyle = '#E07A5F';
-        ctx.textAlign = 'center';
-        ctx.fillText('CONCAVE LENS', glassesX, cy - 76);
       } else {
-        // Convex Converging Lens
         ctx.beginPath();
         ctx.moveTo(glassesX, cy - 65);
         ctx.quadraticCurveTo(glassesX + 12, cy, glassesX, cy + 65);
@@ -219,28 +225,19 @@ class Scene09 {
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-
-        ctx.font = 'bold 11px Manrope, Inter, sans-serif';
-        ctx.fillStyle = '#70A99E';
-        ctx.textAlign = 'center';
-        ctx.fillText('CONVEX LENS', glassesX, cy - 76);
       }
+
+      ctx.font = 'bold 11px Manrope, Inter, sans-serif';
+      ctx.fillStyle = isMyopia ? '#E07A5F' : '#70A99E';
+      ctx.textAlign = 'center';
+      ctx.fillText('CORRECTIVE LENS', glassesX, cy - 76);
       ctx.restore();
     }
 
-    // Focal Point Calculation
-    let focalPointX;
-    if (this.hasCorrectiveLens) {
-      focalPointX = retinaX - 2; // Perfectly on retina with lens
-    } else {
-      if (isMyopia) {
-        focalPointX = retinaX - 65; // In front of retina
-      } else {
-        focalPointX = retinaX + 65; // Behind retina
-      }
-    }
+    const focalPointX = this.hasCorrectiveLens
+      ? retinaX - 2
+      : (isMyopia ? retinaX - 65 : retinaX + 65);
 
-    // Draw Light Rays
     const rayYs = [-40, -20, 0, 20, 40];
     ctx.save();
     rayYs.forEach((ry, idx) => {
@@ -250,28 +247,19 @@ class Scene09 {
 
       ctx.beginPath();
       if (this.hasCorrectiveLens) {
-        // Source to Glasses
         ctx.moveTo(w * 0.05, cy + ry);
         ctx.lineTo(glassesX, cy + ry);
-
-        // Glasses to Eye Lens (slight divergence for concave, convergence for convex)
         const bendY = isMyopia ? ry * 1.15 : ry * 0.85;
         ctx.lineTo(lensX, cy + bendY);
-
-        // Eye Lens to Focal Point
         ctx.lineTo(focalPointX, cy);
       } else {
-        // Source directly to Eye Lens
         ctx.moveTo(w * 0.05, cy + ry);
         ctx.lineTo(lensX, cy + ry);
-
-        // Eye Lens to Focal Point
         ctx.lineTo(focalPointX, cy);
       }
       ctx.stroke();
     });
 
-    // Draw Focal Point Marker
     ctx.beginPath();
     ctx.arc(focalPointX, cy, 6, 0, Math.PI * 2);
     ctx.fillStyle = this.hasCorrectiveLens ? '#70A99E' : '#E07A5F';
@@ -280,8 +268,10 @@ class Scene09 {
     ctx.font = 'bold 12px Manrope, Inter, sans-serif';
     ctx.fillStyle = this.hasCorrectiveLens ? '#70A99E' : '#E07A5F';
     ctx.textAlign = 'center';
-    const focalText = this.hasCorrectiveLens ? '✓ SHARP FOCUS ON RETINA' : (isMyopia ? '✗ FOCUS IN FRONT' : '✗ FOCUS BEHIND');
-    ctx.fillText(focalText, focalPointX, cy + 24);
+    const focalText = this.hasCorrectiveLens
+      ? '✓ FOCUSED ON RETINA'
+      : (isMyopia ? 'FOCUSES IN FRONT OF RETINA' : 'FOCUSES BEHIND RETINA');
+    ctx.fillText(focalText, focalPointX, cy + 26);
     ctx.restore();
   }
 
@@ -290,55 +280,78 @@ class Scene09 {
     const cy = h * 0.50;
 
     ctx.save();
-    ctx.font = 'bold 18px Manrope, Inter, sans-serif';
+    ctx.font = 'bold 16px Manrope, Inter, sans-serif';
     ctx.fillStyle = '#172B42';
     ctx.textAlign = 'center';
-    ctx.fillText('TRICHROMATIC VS COLOR DEFICIENCY', cx, cy - 140);
+    ctx.fillText('COLOUR PERCEPTION COMPARISON (ONE EXAMPLE)', cx, cy - 140);
 
-    // Spectrum Bars Comparison
-    const barW = Math.min(560, w * 0.75);
-    const barH = 46;
-    const barX = cx - barW / 2;
+    // Side-by-side cards showing everyday colourful shapes
+    const cardW = Math.min(260, w * 0.38);
+    const cardH = 210;
+    const leftX = cx - cardW - 18;
+    const rightX = cx + 18;
+    const topY = cy - 105;
 
-    // Normal Trichromatic Vision Spectrum
-    ctx.font = 'bold 13px Manrope, Inter, sans-serif';
-    ctx.fillStyle = '#5685AC';
-    ctx.textAlign = 'left';
-    ctx.fillText('NORMAL TRICHROMATIC VISION (Red, Green, Blue Cones):', barX, cy - 85);
+    const drawPaletteCard = (x, title, colors, highlight) => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, topY, cardW, cardH, 12);
+      ctx.fillStyle = '#F7F9FB';
+      ctx.fill();
+      ctx.strokeStyle = highlight ? '#5685AC' : '#CBD5E1';
+      ctx.lineWidth = highlight ? 2.5 : 1.5;
+      ctx.stroke();
 
-    const normalGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
-    normalGrad.addColorStop(0.0, '#3B82F6'); // Blue
-    normalGrad.addColorStop(0.35, '#10B981'); // Green
-    normalGrad.addColorStop(0.70, '#F59E0B'); // Yellow
-    normalGrad.addColorStop(1.0, '#EF4444'); // Red
+      ctx.font = 'bold 12px Manrope, Inter, sans-serif';
+      ctx.fillStyle = '#172B42';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, x + cardW / 2, topY + 26);
 
-    ctx.fillStyle = normalGrad;
-    ctx.beginPath();
-    ctx.roundRect(barX, cy - 70, barW, barH, 8);
-    ctx.fill();
-    ctx.strokeStyle = '#CBD5E1';
-    ctx.stroke();
+      // 4 everyday colour circles (e.g., Red, Green, Yellow, Blue)
+      const r = 24;
+      const positions = [
+        { cx: x + cardW * 0.30, cy: topY + 84,  label: 'Red',    c: colors[0] },
+        { cx: x + cardW * 0.70, cy: topY + 84,  label: 'Green',  c: colors[1] },
+        { cx: x + cardW * 0.30, cy: topY + 154, label: 'Orange', c: colors[2] },
+        { cx: x + cardW * 0.70, cy: topY + 154, label: 'Blue',   c: colors[3] }
+      ];
 
-    // Red-Green Deficiency Spectrum (Deuteranopia)
-    ctx.fillStyle = '#E07A5F';
-    ctx.fillText('RED-GREEN DEFICIENCY (Overlapping Spectral Curves):', barX, cy + 25);
+      positions.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.cx, p.cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.c;
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
 
-    const deutGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
-    deutGrad.addColorStop(0.0, '#3B82F6'); // Blue
-    deutGrad.addColorStop(0.35, '#94A3B8'); // Muted Grey-Blue
-    deutGrad.addColorStop(0.70, '#D97706'); // Muddy Yellow
-    deutGrad.addColorStop(1.0, '#B45309'); // Muddy Brown
-    ctx.fillStyle = deutGrad;
-    ctx.beginPath();
-    ctx.roundRect(barX, cy + 40, barW, barH, 8);
-    ctx.fill();
-    ctx.strokeStyle = '#CBD5E1';
-    ctx.stroke();
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#687789';
+        ctx.fillText(p.label, p.cx, p.cy + r + 15);
+      });
+      ctx.restore();
+    };
+
+    // Typical Colour Vision
+    drawPaletteCard(
+      leftX,
+      'TYPICAL COLOUR VISION',
+      ['#E05252', '#3FA36C', '#E88D38', '#3B82F6'],
+      !this.simulateDeficiency
+    );
+
+    // One Example of Red-Green Colour Vision Deficiency
+    drawPaletteCard(
+      rightX,
+      'EXAMPLE: HARDER TO DISTINGUISH',
+      ['#9E8C44', '#A69650', '#B89E4A', '#3B82F6'],
+      this.simulateDeficiency
+    );
 
     ctx.font = '12px Inter, sans-serif';
     ctx.fillStyle = '#687789';
     ctx.textAlign = 'center';
-    ctx.fillText('When green-sensing cone pigments shift toward red wavelengths, red and green hues appear nearly identical.', cx, cy + 130);
+    ctx.fillText('Note: Colour vision deficiency varies widely—not everyone perceives colours the same way.', cx, cy + 142);
     ctx.restore();
   }
 }

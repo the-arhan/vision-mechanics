@@ -1,8 +1,10 @@
 /**
  * scene05.js
- * Scene 05: Focusing the World (Lens Accommodation Simulator)
- * Real-time canvas simulation showing the ciliary muscle, zonular fibers,
- * dynamic crystalline lens curvature change, and converging light rays.
+ * Scene 05: Focusing the World (Accommodation)
+ * Clear before-and-after / interactive comparison showing how the lens changes shape:
+ * - Distant objects: lens becomes flatter
+ * - Nearby objects: lens becomes rounder
+ * Removes confusing diopter figures and technical muscle terminology.
  */
 
 class Scene05 {
@@ -11,7 +13,7 @@ class Scene05 {
     this.ctx = null;
     this.animId = null;
     this.isActive = false;
-    this.focusFactor = 0.0; // 0.0 = Distant (>6m), 1.0 = Near (<1m)
+    this.focusFactor = 0.0; // 0.0 = Distant (Flatter), 1.0 = Near (Rounder)
     this.targetFocusFactor = 0.0;
     this.time = 0;
   }
@@ -24,16 +26,14 @@ class Scene05 {
 
     window.addEventListener('resize', () => this.resize());
 
-    // Bind Focus Slider
     const slider = document.getElementById('focus-slider');
     if (slider) {
       slider.addEventListener('input', (e) => {
         this.targetFocusFactor = parseFloat(e.target.value);
-        this.updateTelemetry();
+        this.updateUI();
       });
     }
 
-    // Quick Toggle Buttons
     const btnDistant = document.getElementById('btn-focus-distant');
     if (btnDistant) {
       btnDistant.addEventListener('click', (e) => {
@@ -66,18 +66,11 @@ class Scene05 {
     this.targetFocusFactor = factor;
     const slider = document.getElementById('focus-slider');
     if (slider) slider.value = factor;
-
-    const btnDistant = document.getElementById('btn-focus-distant');
-    const btnNear = document.getElementById('btn-focus-near');
-    if (btnDistant && btnNear) {
-      btnDistant.classList.toggle('active', factor < 0.5);
-      btnNear.classList.toggle('active', factor >= 0.5);
-    }
-    this.updateTelemetry();
+    this.updateUI();
   }
 
-  updateTelemetry() {
-    const isNear = this.focusFactor > 0.5;
+  updateUI() {
+    const isNear = this.targetFocusFactor >= 0.5;
 
     const boxDistant = document.getElementById('state-box-distant');
     const boxNear = document.getElementById('state-box-near');
@@ -109,11 +102,7 @@ class Scene05 {
   loop() {
     if (!this.isActive) return;
     this.time += 0.02;
-
-    // Smooth spring interpolation
     this.focusFactor += (this.targetFocusFactor - this.focusFactor) * 0.1;
-    this.updateTelemetry();
-
     this.draw();
     this.animId = requestAnimationFrame(() => this.loop());
   }
@@ -124,101 +113,71 @@ class Scene05 {
     const h = this.canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    const cx = w * 0.45;
+    const cx = w * 0.48;
     const cy = h * 0.50;
+    const isNear = this.focusFactor > 0.5;
 
-    // Optical Axis
+    // Subtle Eyeball Frame
     ctx.save();
-    ctx.strokeStyle = '#CBD5E1';
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([6, 6]);
     ctx.beginPath();
-    ctx.moveTo(w * 0.05, cy);
-    ctx.lineTo(w * 0.95, cy);
+    ctx.ellipse(w * 0.62, cy, w * 0.28, h * 0.36, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#F7F9FB';
+    ctx.fill();
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 2;
     ctx.stroke();
     ctx.restore();
 
-    // Retina Wall (Right side)
+    // Retina Wall on the right
     const retinaX = w * 0.88;
     ctx.save();
     ctx.strokeStyle = '#E07A5F';
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 5.5;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.arc(retinaX + 160, cy, 220, Math.PI * 0.78, Math.PI * 1.22);
+    ctx.arc(w * 0.62, cy, w * 0.27, -Math.PI * 0.25, Math.PI * 0.25);
     ctx.stroke();
 
-    ctx.font = 'bold 11px Manrope, Inter, sans-serif';
+    ctx.font = 'bold 12px Manrope, Inter, sans-serif';
     ctx.fillStyle = '#E07A5F';
     ctx.textAlign = 'center';
-    ctx.fillText('RETINA', retinaX - 10, cy - 90);
+    ctx.fillText('RETINA', retinaX - 18, cy - 110);
     ctx.restore();
 
-    // Ciliary Muscle Blocks
-    const ciliaryOffset = 170 - this.focusFactor * 30;
-    const topCiliaryY = cy - ciliaryOffset;
-    const bottomCiliaryY = cy + ciliaryOffset;
-
-    ctx.save();
-    ctx.fillStyle = this.focusFactor > 0.5 ? '#5685AC' : '#E2E5E8';
-    ctx.strokeStyle = '#2D4A66';
-    ctx.lineWidth = 2;
-
-    // Top muscle
-    ctx.beginPath();
-    ctx.roundRect(cx - 35, topCiliaryY - 22, 70, 26, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    // Bottom muscle
-    ctx.beginPath();
-    ctx.roundRect(cx - 35, bottomCiliaryY - 4, 70, 26, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.font = 'bold 11px Manrope, Inter, sans-serif';
-    ctx.fillStyle = '#172B42';
-    ctx.textAlign = 'center';
-    ctx.fillText('CILIARY MUSCLE', cx, topCiliaryY - 30);
-    ctx.fillText('CILIARY MUSCLE', cx, bottomCiliaryY + 36);
-    ctx.restore();
-
-    // Dynamic Lens Parameters
-    const lensHalfW = 20 + this.focusFactor * 30; // 20px (flat) to 50px (thick)
-    const lensHalfH = 120 - this.focusFactor * 16;
-
-    // Zonular Fibers
+    // Lens Shape: Flatter for distant, Rounder for near
+    const lensHalfW = 16 + this.focusFactor * 30;
+    const lensHalfH = 115 - this.focusFactor * 14;
     const topLensY = cy - lensHalfH;
     const bottomLensY = cy + lensHalfH;
 
+    // Supporting Fibers
     ctx.save();
-    ctx.lineWidth = this.focusFactor > 0.5 ? 1.2 : 2.5;
-    ctx.strokeStyle = this.focusFactor > 0.5 ? '#94A3B8' : '#5685AC';
-    if (this.focusFactor > 0.5) ctx.setLineDash([3, 4]);
-
-    for (let i = -16; i <= 16; i += 8) {
+    ctx.strokeStyle = '#94A3B8';
+    ctx.lineWidth = 1.8;
+    for (let i = -12; i <= 12; i += 8) {
       ctx.beginPath();
-      ctx.moveTo(cx + i, topCiliaryY + 4);
-      ctx.lineTo(cx + i * 0.7, topLensY);
+      ctx.moveTo(cx + i, cy - 148);
+      ctx.lineTo(cx + i * 0.6, topLensY);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.moveTo(cx + i, bottomCiliaryY - 4);
-      ctx.lineTo(cx + i * 0.7, bottomLensY);
+      ctx.moveTo(cx + i, cy + 148);
+      ctx.lineTo(cx + i * 0.6, bottomLensY);
       ctx.stroke();
     }
     ctx.restore();
 
-    // The Crystalline Lens (Biconvex transparent body)
+    // Crystalline Lens
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx, topLensY);
-    ctx.quadraticCurveTo(cx + lensHalfW * 1.3, cy, cx, bottomLensY);
-    ctx.quadraticCurveTo(cx - lensHalfW * 1.3, cy, cx, topLensY);
+    ctx.quadraticCurveTo(cx + lensHalfW * 1.4, cy, cx, bottomLensY);
+    ctx.quadraticCurveTo(cx - lensHalfW * 1.4, cy, cx, topLensY);
     ctx.closePath();
 
     const lensGrad = ctx.createLinearGradient(cx - lensHalfW, cy, cx + lensHalfW, cy);
     lensGrad.addColorStop(0, 'rgba(86, 133, 172, 0.25)');
-    lensGrad.addColorStop(0.5, 'rgba(231, 240, 246, 0.75)');
+    lensGrad.addColorStop(0.5, 'rgba(231, 240, 246, 0.85)');
     lensGrad.addColorStop(1, 'rgba(86, 133, 172, 0.25)');
     ctx.fillStyle = lensGrad;
     ctx.fill();
@@ -229,57 +188,62 @@ class Scene05 {
     ctx.font = 'bold 12px Manrope, Inter, sans-serif';
     ctx.fillStyle = '#172B42';
     ctx.textAlign = 'center';
-    ctx.fillText('NATURAL LENS', cx, cy - 6);
+    ctx.fillText('LENS', cx, cy - 6);
     ctx.font = '11px Inter, sans-serif';
-    ctx.fillStyle = '#687789';
-    ctx.fillText(`+${(20 + this.focusFactor * 13).toFixed(0)} D`, cx, cy + 12);
+    ctx.fillStyle = '#5685AC';
+    ctx.fillText(isNear ? '(Rounder)' : '(Flatter)', cx, cy + 12);
     ctx.restore();
 
-    // Incoming and Refracted Light Rays
-    const rayAngles = [-60, -30, 0, 30, 60];
-    const objectX = this.focusFactor > 0.5 ? w * 0.12 : w * 0.05;
+    // Light Rays Converging onto Retina
+    const rayAngles = [-55, -28, 0, 28, 55];
+    const objectX = isNear ? w * 0.14 : w * 0.06;
 
     ctx.save();
     rayAngles.forEach((offsetY, idx) => {
       ctx.strokeStyle = idx === 2 ? '#E07A5F' : '#5685AC';
-      ctx.lineWidth = idx === 2 ? 2.5 : 1.5;
-      ctx.globalAlpha = 0.75;
-
+      ctx.lineWidth = idx === 2 ? 2.5 : 1.6;
+      ctx.globalAlpha = 0.78;
       const lensHitY = cy + offsetY * 0.85;
 
-      // Object -> Lens
       ctx.beginPath();
-      if (this.focusFactor > 0.5) {
-        // Diverging from near point
+      if (this.focusFactor > 0.4) {
         ctx.moveTo(objectX, cy);
-        ctx.lineTo(cx - lensHalfW * 0.6, lensHitY);
+        ctx.lineTo(cx - lensHalfW * 0.5, lensHitY);
       } else {
-        // Parallel rays from distant source
         ctx.moveTo(objectX, lensHitY);
-        ctx.lineTo(cx - lensHalfW * 0.6, lensHitY);
+        ctx.lineTo(cx - lensHalfW * 0.5, lensHitY);
       }
       ctx.stroke();
 
-      // Lens -> Retina Focus
       ctx.beginPath();
-      ctx.moveTo(cx + lensHalfW * 0.6, lensHitY);
-      ctx.lineTo(retinaX - 8, cy);
+      ctx.moveTo(cx + lensHalfW * 0.5, lensHitY);
+      ctx.lineTo(w * 0.89, cy);
       ctx.stroke();
     });
     ctx.restore();
 
-    // Near Target Object Indicator (if near focus)
-    if (this.focusFactor > 0.3) {
-      ctx.save();
-      ctx.font = '22px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('📱', objectX, cy);
-      ctx.font = 'bold 11px Manrope, Inter, sans-serif';
-      ctx.fillStyle = '#172B42';
-      ctx.fillText('Near Target', objectX, cy + 24);
-      ctx.restore();
-    }
+    // Object Indicator on Left
+    ctx.save();
+    ctx.font = '26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(isNear ? '📱' : '🏔️', objectX, cy - 18);
+    ctx.font = 'bold 12px Manrope, Inter, sans-serif';
+    ctx.fillStyle = '#172B42';
+    ctx.fillText(isNear ? 'Close Object' : 'Distant Object', objectX, cy + 18);
+    ctx.restore();
+
+    // Bottom Comparison Caption
+    ctx.save();
+    ctx.font = 'bold 13px Manrope, Inter, sans-serif';
+    ctx.fillStyle = '#172B42';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      isNear ? 'LOOKING UP CLOSE → LENS BECOMES ROUNDER' : 'LOOKING FAR AWAY → LENS BECOMES FLATTER',
+      w * 0.5,
+      h * 0.92
+    );
+    ctx.restore();
   }
 }
 

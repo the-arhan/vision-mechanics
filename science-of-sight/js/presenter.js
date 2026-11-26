@@ -1,88 +1,88 @@
 /**
  * presenter.js
  * Presenter Mode Engine, 5-Minute Speech Clock, and Spoken Script Store.
- * Written for natural introductory college-level presentation delivery (~120 wpm).
+ * Natural, conversational spoken notes (~500 words total) for a 5-minute college presentation.
  */
 
 const PRESENTATION_DATA = [
   {
     num: 1,
-    tag: "THE SCIENCE OF SIGHT // 01",
+    tag: "INTRODUCTION // 01",
     title: "THE SCIENCE OF SIGHT",
-    targetSec: 30,
-    script: `Hello everyone. Right now, as you look at this screen, trillions of light particles called photons are bouncing off surfaces, entering your eyes, and being turned into the vivid images you see.<br><br>We usually take seeing for granted. It feels instant and effortless. But behind that effortless view is one of nature's greatest biological marvels: a precision optical system working in perfect harmony with your brain.<br><br>Today, we're going to explore the journey of sight: how the human eye captures light and transforms it into the visual world.`,
-    transition: "To understand how this happens, let's start at the very beginning—with light itself."
+    targetSec: 25,
+    script: `Hello everyone. Take a quick look around the room. Seeing feels completely effortless, like opening a window. But how do we actually see the world around us? Vision begins with light, and it depends on a close partnership between our eyes and our brain.`,
+    transition: "To understand how this works, let's start with light itself."
   },
   {
     num: 2,
     tag: "LIGHT & VISION // 02",
     title: "HOW VISION BEGINS",
-    targetSec: 30,
-    script: `Everything begins with light. Most objects in this room don't produce light on their own—they reflect it.<br><br>When light leaves a source like the sun or an overhead lamp, it travels across space and bounces off objects in every direction. Our eyes capture a tiny fraction of that reflected light.<br><br>The eye gathers these scattered rays, focuses them cleanly, and converts them into electrical signals that travel straight to the brain.`,
-    transition: "So what kind of optical instrument does our body use to catch and focus this light? Let's look inside the eye."
+    targetSec: 25,
+    script: `Most objects around us do not make their own light. Instead, light travels from a source—like the sun or a lamp—and bounces off objects in all directions. We only see an object when some of that reflected light enters our eyes.`,
+    transition: "So once light reaches our eyes, what happens inside? Let's take a look."
   },
   {
     num: 3,
-    tag: "OCULAR ANATOMY // 03",
+    tag: "EYE ANATOMY // 03",
     title: "MEET THE HUMAN EYE",
-    targetSec: 35,
-    script: `Here is a cross-section of the human eye. It works remarkably like a miniature, living camera.<br><br>Light first enters through the <strong>cornea</strong>, the clear outer dome that provides most of the eye's focusing power.<br><br>Next, it passes through the <strong>pupil</strong>, the dark opening in the center of the coloured <strong>iris</strong>.<br><br>Directly behind the pupil sits the flexible crystalline <strong>lens</strong>, which fine-tunes the focus.<br><br>The light then travels across the eye to strike the <strong>retina</strong>, a delicate sensory screen that sends over a million signals along the <strong>optic nerve</strong> to the brain.`,
-    transition: "Let's zoom into the front of the eye to see how it automatically controls how much light gets in."
+    targetSec: 40,
+    script: `Here is a side view of the human eye. Light first passes through the cornea, the clear curved front surface that bends light inward. Next, it travels through the pupil—the opening controlled by the coloured iris. Behind the pupil sits the lens, which adjusts to focus the light onto the retina at the back. Finally, the optic nerve carries those signals toward the brain.`,
+    transition: "Let's look closer at how the eye controls how much light gets in."
   },
   {
     num: 4,
-    tag: "APERTURE CONTROL // 04",
+    tag: "LIGHT CONTROL // 04",
     title: "CONTROLLING THE LIGHT",
     targetSec: 30,
-    script: `The iris acts as the eye's automatic light regulator.<br><br>When you step outside on a sunny afternoon, tiny muscles in the iris contract, shrinking the pupil down to about two millimeters. This protects our sensitive light detectors and sharpens our view.<br><br>In a dark room or at night, the iris pulls outward, widening the pupil up to eight millimeters so it can gather every available photon.<br><br>This reflex happens automatically in fractions of a second, without you ever having to think about it.`,
-    transition: "Once the right amount of light enters, the eye has to focus it. Here's how our natural lens pulls that off."
+    script: `Notice what happens when you walk from a dark room into bright sunlight. Your iris automatically changes the size of your pupil. In bright light, the pupil shrinks to keep out excess glare. In dim light, the pupil opens wider to let in as much light as possible.`,
+    transition: "Once the right amount of light enters, the eye needs to focus it clearly."
   },
   {
     num: 5,
-    tag: "ACCOMMODATION // 05",
+    tag: "FOCUSING // 05",
     title: "FOCUSING THE WORLD",
-    targetSec: 35,
-    script: `Think about a camera lens: when you zoom or focus, the glass physically moves forward and backward. But inside the human eye, there's no room for parts to slide around.<br><br>Instead, nature came up with a brilliant solution called <strong>accommodation</strong>: the lens changes its actual shape.<br><br>When you look at distant mountains, the surrounding ciliary muscle relaxes, pulling the lens flat for distance vision.<br><br>When you glance down at your phone, that muscle contracts, allowing the elastic lens to thicken into a rounder shape that brings nearby text into razor-sharp focus.`,
-    transition: "Now that we know how light is focused, what kind of image does the eye actually form?"
+    targetSec: 30,
+    script: `Think about looking up at something far away, then looking down at your phone. Your eye adjusts automatically by changing the shape of its lens. For distant objects, the lens flattens out. For nearby objects, the lens becomes rounder so close-up details stay sharp.`,
+    transition: "Now, what kind of image does this focusing system create inside the eye?"
   },
   {
     num: 6,
     tag: "IMAGE FORMATION // 06",
     title: "HOW AN IMAGE IS FORMED",
-    targetSec: 35,
-    script: `Here is one of the most surprising facts about human vision: the image formed on the back of your eye is completely upside down.<br><br>Because the cornea and lens bend light rays inward, rays coming from the top of an object cross paths with rays from the bottom.<br><br>By the time they hit the retina, they project a real, inverted, miniature image. Right now, an upside-down version of me is cast on the back of your eyes.<br><br>So why doesn't the world look upside down? Because your brain takes that sensory data and seamlessly constructs an upright picture.`,
-    transition: "To capture that upside-down image, the back of the eye relies on millions of microscopic sensors."
+    targetSec: 30,
+    script: `As light rays pass through the cornea and lens, they bend and cross paths before meeting on the retina. Because the rays cross, the image formed on the back of your eye is smaller and upside down. Your brain then processes these signals to help you understand the world right-side up.`,
+    transition: "To turn this focused light into signals, the retina relies on two types of sensors."
   },
   {
     num: 7,
-    tag: "LIGHT SENSORS // 07",
-    title: "RODS VS. CONES — NIGHT & COLOR VISION",
+    tag: "RETINA SENSORS // 07",
+    title: "RODS VS. CONES",
     targetSec: 35,
-    script: `Have you ever noticed that when you turn off the lights at night, everything in your bedroom looks completely black and white? That's not your imagination—it's how the human eye is designed.<br><br>The back of your eye has two completely different teams of light sensors: <strong>Rods</strong> and <strong>Cones</strong>.<br><br>Over one hundred and twenty million <strong>Rods</strong> act like built-in night vision goggles. They can detect a single photon of light, but they are completely colorblind.<br><br>Meanwhile, six million <strong>Cones</strong> act like your eye's 4K color camera. Clustered in the center of your eye, they give you sharp detail and vivid color in daylight.<br><br>When the lights go down, your cones go to sleep—and your colorblind rods take over.`,
-    transition: "Once these sensors absorb light, how does that information travel to the brain? Let's trace the signal pathway."
+    script: `The retina contains two main types of light-sensitive cells: rods and cones. Rods work best in dim light, helping us notice shapes and movement without colour. Cones need brighter light and allow us to see rich colours and fine details. That is why colours fade in a dark room.`,
+    transition: "Once the retina detects light, how does that message reach the brain?"
   },
   {
     num: 8,
-    tag: "VISUAL PATHWAY // 08",
+    tag: "EYE TO BRAIN // 08",
     title: "FROM EYE TO BRAIN",
     targetSec: 35,
-    script: `Seeing isn't finished at the eye—in many ways, that's just where it begins.<br><br>First, the retina converts incoming light into electrical pulses.<br><br>Second, the <strong>optic nerve</strong> acts like a high-speed data cable, transmitting over one million electrical signals every second.<br><br>Third, those signals arrive at the <strong>visual cortex</strong> at the very back of your brain. The brain breaks the signal down into color, movement, and shape, and instantly reassembles them into what you perceive as conscious sight.`,
-    transition: "Because this system is so precise, even minor variations in eye shape can affect our vision."
+    script: `Vision happens in three clear steps. First, cells in the retina convert light into electrical signals. Second, those signals travel along the optic nerve and visual pathway deep into the brain. Third, the visual cortex at the back of the brain processes the signals so we recognise what we see.`,
+    transition: "Because focusing light requires such precision, small differences in eye shape can affect how clearly we see."
   },
   {
     num: 9,
-    tag: "REFRACTIVE OPTICS // 09",
+    tag: "VISION CONDITIONS // 09",
     title: "COMMON VISION PROBLEMS",
     targetSec: 35,
-    script: `When the eye's shape doesn't match its focusing power perfectly, we experience common vision conditions.<br><br>In <strong>nearsightedness (myopia)</strong>, the eyeball is slightly too long, so light focuses just short of the retina. A concave lens spreads the light rays outward, moving the focus back onto the retina.<br><br>In <strong>farsightedness (hyperopia)</strong>, light focuses behind the retina, which is fixed with a convex lens.<br><br>And in color deficiency, variations in cone pigments shift how we distinguish certain hues. In all these cases, understanding the physics of light allows us to restore clear vision.`,
-    transition: "To wrap up our presentation, let's bring the entire story together."
+    script: `Here are three common vision differences. In nearsightedness, light focuses in front of the retina, making distant objects blurry. In farsightedness, light focuses behind the retina, making nearby objects harder to focus on. Corrective lenses redirect that light back onto the retina. In colour vision deficiency, certain colours can be harder to tell apart.`,
+    transition: "Let's bring the entire journey together."
   },
   {
     num: 10,
-    tag: "GRAND SYNTHESIS // 10",
+    tag: "CONCLUSION // 10",
     title: "THE FINAL CONNECTION",
-    targetSec: 30,
-    script: `<strong>Light enters. The eye translates. The brain perceives.</strong><br><br>Vision isn't just about taking pictures like a camera. It is an extraordinary, continuous collaboration between the physics of optics, biological sensors, and brain computing power.<br><br>In less than a tenth of a second, an invisible stream of photons becomes the rich, colourful world you see all around you.<br><br>Thank you very much, and I would love to answer any questions!`,
+    targetSec: 25,
+    script: `Every time you look at something, light reflects off the object, enters your eye, reaches your retina, and travels along the visual pathway to your brain. We don't just see with our eyes—we see with our brain. Thank you.`,
     transition: "Presentation complete."
   }
 ];
@@ -157,7 +157,7 @@ class PresenterManager {
     if (elTitle) elTitle.textContent = data.title;
     if (elBody) elBody.innerHTML = data.script;
     if (elTransition) {
-      elTransition.innerHTML = `<strong>Spoken Transition:</strong> "${data.transition}"`;
+      elTransition.innerHTML = `<strong>Next:</strong> "${data.transition}"`;
     }
   }
 

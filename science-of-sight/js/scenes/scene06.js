@@ -1,8 +1,8 @@
 /**
  * scene06.js
- * Scene 06: How an Image is Formed (Ray Tracing Engine)
- * Optical ray tracing simulator showing real, inverted retinal image formation,
- * touch-draggable object distance, and ray diagram vs anatomy overlay toggle.
+ * Scene 06: How an Image is Formed
+ * Clean ray diagram showing light rays entering the eye, converging towards the retina,
+ * and forming a real, inverted, and smaller image on the retina.
  */
 
 class Scene06 {
@@ -12,10 +12,10 @@ class Scene06 {
     this.animId = null;
     this.isActive = false;
     this.isDragging = false;
-    this.viewMode = 'diagram'; // 'diagram' or 'anatomy'
-    this.objectDistance = 330; // pixels from optical center (do)
-    this.objectHeight = 110;   // pixels (ho)
-    this.focalLength = 160;    // pixels (f)
+    this.viewMode = 'diagram';
+    this.objectDistance = 320;
+    this.objectHeight = 110;
+    this.focalLength = 155;
     this.time = 0;
   }
 
@@ -27,12 +27,10 @@ class Scene06 {
 
     window.addEventListener('resize', () => this.resize());
 
-    // Mouse drag for object distance
     this.canvas.addEventListener('mousedown', (e) => this.handlePointerDown(e));
     window.addEventListener('mousemove', (e) => this.handlePointerMove(e));
     window.addEventListener('mouseup', () => this.handlePointerUp());
 
-    // Touch support for dragging object
     this.canvas.addEventListener('touchstart', (e) => {
       if (e.touches.length > 0) this.handlePointerDown(e.touches[0]);
     }, { passive: true });
@@ -41,7 +39,6 @@ class Scene06 {
     }, { passive: true });
     window.addEventListener('touchend', () => this.handlePointerUp());
 
-    // View Mode Toggle (Diagram vs Anatomy)
     const btnDiagram = document.getElementById('btn-mode-ray-diagram');
     const btnAnatomy = document.getElementById('btn-mode-eye-anatomy');
 
@@ -88,10 +85,10 @@ class Scene06 {
     const rect = this.canvas.getBoundingClientRect();
     const scaleX = this.canvas.width / rect.width;
     const mx = (e.clientX - rect.left) * scaleX;
-    const opticalCenterX = this.canvas.width * 0.50;
+    const opticalCenterX = this.canvas.width * 0.48;
     const objX = opticalCenterX - this.objectDistance;
 
-    if (Math.abs(mx - objX) < 55) {
+    if (Math.abs(mx - objX) < 60) {
       this.isDragging = true;
     }
   }
@@ -101,10 +98,10 @@ class Scene06 {
     const rect = this.canvas.getBoundingClientRect();
     const scaleX = this.canvas.width / rect.width;
     const mx = (e.clientX - rect.left) * scaleX;
-    const opticalCenterX = this.canvas.width * 0.50;
+    const opticalCenterX = this.canvas.width * 0.48;
 
     const newDist = opticalCenterX - mx;
-    this.objectDistance = Math.max(220, Math.min(460, newDist));
+    this.objectDistance = Math.max(220, Math.min(440, newDist));
   }
 
   handlePointerUp() {
@@ -130,6 +127,31 @@ class Scene06 {
     this.animId = requestAnimationFrame(() => this.loop());
   }
 
+  drawUprightCandleOrTree(ctx, x, baseY, height, inverted = false) {
+    ctx.save();
+    ctx.translate(x, baseY);
+    if (inverted) ctx.scale(1, -1);
+
+    // Stem / Trunk
+    ctx.strokeStyle = '#172B42';
+    ctx.lineWidth = Math.max(2.5, Math.abs(height) * 0.045);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -Math.abs(height) * 0.72);
+    ctx.stroke();
+
+    // Distinct bright top (flower/flame) so inversion is 100% obvious!
+    ctx.beginPath();
+    ctx.arc(0, -Math.abs(height) * 0.85, Math.max(6, Math.abs(height) * 0.16), 0, Math.PI * 2);
+    ctx.fillStyle = '#E07A5F';
+    ctx.fill();
+    ctx.strokeStyle = '#172B42';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
   draw() {
     const ctx = this.ctx;
     const w = this.canvas.width;
@@ -137,9 +159,8 @@ class Scene06 {
     ctx.clearRect(0, 0, w, h);
 
     const cy = h * 0.50;
-    const opticalCenterX = w * 0.50;
+    const opticalCenterX = w * 0.48;
 
-    // Optical Calculations
     const do_val = this.objectDistance;
     const f_val = this.focalLength;
     const di_val = (f_val * do_val) / (do_val - f_val);
@@ -148,9 +169,8 @@ class Scene06 {
 
     const objX = opticalCenterX - do_val;
     const imgX = opticalCenterX + di_val;
-    const focalX = opticalCenterX + f_val;
 
-    // Optical Axis
+    // Optical Center Line
     ctx.save();
     ctx.strokeStyle = '#CBD5E1';
     ctx.lineWidth = 1.5;
@@ -159,57 +179,41 @@ class Scene06 {
     ctx.moveTo(w * 0.04, cy);
     ctx.lineTo(w * 0.96, cy);
     ctx.stroke();
-
-    ctx.font = 'bold 11px Manrope, Inter, sans-serif';
-    ctx.fillStyle = '#8E9BAA';
-    ctx.fillText('OPTICAL AXIS', w * 0.05, cy - 8);
     ctx.restore();
 
-    // Eye Anatomy Overlay if selected
+    // Optional Eye Silhouette Overlay
     if (this.viewMode === 'anatomy') {
       ctx.save();
-      // Outer eyeball silhouette
       ctx.beginPath();
-      ctx.ellipse(opticalCenterX + 95, cy, 190, 160, 0, 0, Math.PI * 2);
+      ctx.ellipse(opticalCenterX + 100, cy, 185, 155, 0, 0, Math.PI * 2);
       ctx.fillStyle = '#F7F9FB';
       ctx.fill();
       ctx.strokeStyle = '#CBD5E1';
       ctx.lineWidth = 2;
       ctx.stroke();
-
-      // Cornea Dome
-      ctx.beginPath();
-      ctx.arc(opticalCenterX - 35, cy, 135, Math.PI * 0.82, Math.PI * 1.18);
-      ctx.strokeStyle = '#5685AC';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      ctx.font = 'bold 11px Manrope, Inter, sans-serif';
-      ctx.fillStyle = '#5685AC';
-      ctx.fillText('CORNEA (~43 D)', opticalCenterX - 60, cy - 145);
       ctx.restore();
     }
 
-    // Retina Surface (Screen)
+    // Retina Screen
     ctx.save();
     ctx.strokeStyle = '#E07A5F';
     ctx.lineWidth = 5;
     ctx.beginPath();
-    ctx.arc(imgX + 180, cy, 220, Math.PI * 0.80, Math.PI * 1.20);
+    ctx.arc(imgX + 170, cy, 200, Math.PI * 0.80, Math.PI * 1.20);
     ctx.stroke();
 
     ctx.font = 'bold 12px Manrope, Inter, sans-serif';
     ctx.fillStyle = '#E07A5F';
     ctx.textAlign = 'center';
-    ctx.fillText('RETINA (SCREEN)', imgX, cy - 130);
+    ctx.fillText('RETINA', imgX, cy - 125);
     ctx.restore();
 
-    // Equivalent Lens System (~60 Diopters)
+    // Eye's Lens System
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(opticalCenterX, cy - 140);
-    ctx.quadraticCurveTo(opticalCenterX - 24, cy, opticalCenterX, cy + 140);
-    ctx.quadraticCurveTo(opticalCenterX + 24, cy, opticalCenterX, cy - 140);
+    ctx.moveTo(opticalCenterX, cy - 130);
+    ctx.quadraticCurveTo(opticalCenterX - 24, cy, opticalCenterX, cy + 130);
+    ctx.quadraticCurveTo(opticalCenterX + 24, cy, opticalCenterX, cy - 130);
     ctx.closePath();
     ctx.fillStyle = 'rgba(86, 133, 172, 0.25)';
     ctx.fill();
@@ -217,99 +221,41 @@ class Scene06 {
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
-    // Nodal Center
-    ctx.beginPath();
-    ctx.arc(opticalCenterX, cy, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#172B42';
-    ctx.fill();
-    ctx.font = 'bold 11px Manrope, Inter, sans-serif';
-    ctx.fillStyle = '#172B42';
-    ctx.fillText('Nodal Center', opticalCenterX + 10, cy - 8);
-
-    // Focal Point F'
-    ctx.beginPath();
-    ctx.arc(focalX, cy, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#E07A5F';
-    ctx.fill();
-    ctx.fillStyle = '#E07A5F';
-    ctx.fillText("F' (Focal Point)", focalX - 20, cy + 20);
+    ctx.font = 'bold 12px Manrope, Inter, sans-serif';
+    ctx.fillStyle = '#5685AC';
+    ctx.textAlign = 'center';
+    ctx.fillText('EYE LENS', opticalCenterX, cy - 142);
     ctx.restore();
 
-    // Upright Object (Candle / Tree Arrow)
-    ctx.save();
+    // Upright Object (Top is coral circle)
     const objTopY = cy - this.objectHeight;
+    this.drawUprightCandleOrTree(ctx, objX, cy, this.objectHeight, false);
 
-    // Draggable indicator circle
-    ctx.beginPath();
-    ctx.arc(objX, objTopY - 26, 16, 0, Math.PI * 2);
-    ctx.fillStyle = '#E7F0F6';
-    ctx.strokeStyle = '#5685AC';
-    ctx.lineWidth = 2;
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.font = '12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#172B42';
-    ctx.fillText('↔', objX, objTopY - 26);
-
-    // Object Arrow Body
-    ctx.strokeStyle = '#172B42';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(objX, cy);
-    ctx.lineTo(objX, objTopY);
-    ctx.stroke();
-
-    // Arrowhead
-    ctx.beginPath();
-    ctx.moveTo(objX - 10, objTopY + 12);
-    ctx.lineTo(objX, objTopY);
-    ctx.lineTo(objX + 10, objTopY + 12);
-    ctx.strokeStyle = '#172B42';
-    ctx.lineWidth = 3.5;
-    ctx.stroke();
-
+    ctx.save();
     ctx.font = 'bold 12px Manrope, Inter, sans-serif';
     ctx.fillStyle = '#172B42';
     ctx.textAlign = 'center';
-    ctx.fillText('OBJECT', objX, cy + 22);
+    ctx.fillText('UPRIGHT OBJECT', objX, cy + 24);
     ctx.font = '11px Inter, sans-serif';
     ctx.fillStyle = '#687789';
-    ctx.fillText('(Drag to test)', objX, cy + 38);
+    ctx.fillText('(Drag left/right)', objX, cy + 40);
     ctx.restore();
 
-    // Retinal Image (Inverted & Real)
+    // Inverted Smaller Image on Retina (Top is now at the BOTTOM)
+    const imgTipY = cy - hi_val;
+    this.drawUprightCandleOrTree(ctx, imgX, cy, hi_val, true);
+
     ctx.save();
-    const imgTipY = cy - hi_val; // hi_val is negative => imgTipY is below cy
-
-    ctx.strokeStyle = '#E07A5F';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(imgX, cy);
-    ctx.lineTo(imgX, imgTipY);
-    ctx.stroke();
-
-    // Inverted Arrowhead pointing downwards
-    ctx.beginPath();
-    ctx.moveTo(imgX - 8, imgTipY - 12);
-    ctx.lineTo(imgX, imgTipY);
-    ctx.lineTo(imgX + 8, imgTipY - 12);
-    ctx.stroke();
-
     ctx.font = 'bold 12px Manrope, Inter, sans-serif';
     ctx.fillStyle = '#E07A5F';
     ctx.textAlign = 'center';
-    ctx.fillText('INVERTED IMAGE', imgX, cy + 22);
-    ctx.font = '11px Inter, sans-serif';
-    ctx.fillStyle = '#687789';
-    ctx.fillText('(Real & Reduced)', imgX, cy + 38);
+    ctx.fillText('SMALLER &', imgX, cy - 26);
+    ctx.fillText('UPSIDE DOWN', imgX, cy - 11);
     ctx.restore();
 
-    // Light Rays Tracing
-    // Ray 1: Parallel from tip to lens, refracts through F' to image tip
+    // Light Rays Crossing Through Lens
     ctx.save();
+    // Top Ray (from top of object -> bends -> hits bottom of inverted image)
     ctx.strokeStyle = '#5685AC';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -318,7 +264,7 @@ class Scene06 {
     ctx.lineTo(imgX, imgTipY);
     ctx.stroke();
 
-    // Ray 2: Chief Ray through Nodal Center straight to image tip
+    // Center Ray (straight through lens center -> hits bottom of inverted image)
     ctx.strokeStyle = '#70A99E';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -326,24 +272,24 @@ class Scene06 {
     ctx.lineTo(opticalCenterX, cy);
     ctx.lineTo(imgX, imgTipY);
     ctx.stroke();
+
+    // Base Ray (from base along axis)
+    ctx.strokeStyle = '#94A3B8';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(objX, cy);
+    ctx.lineTo(imgX, cy);
+    ctx.stroke();
     ctx.restore();
 
-    // Traveling photons along rays
+    // Animated light pulse
     ctx.save();
-    const pProg = (this.time * 0.5) % 1;
-    // Photon on Ray 1 (before lens)
-    const p1x = objX + (opticalCenterX - objX) * pProg;
-    ctx.beginPath();
-    ctx.arc(p1x, objTopY, 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#5685AC';
-    ctx.fill();
-
-    // Photon on Ray 2 (through center)
+    const pProg = (this.time * 0.45) % 1;
     const p2x = objX + (imgX - objX) * pProg;
     const p2y = objTopY + (imgTipY - objTopY) * pProg;
     ctx.beginPath();
-    ctx.arc(p2x, p2y, 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#70A99E';
+    ctx.arc(p2x, p2y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#E07A5F';
     ctx.fill();
     ctx.restore();
   }

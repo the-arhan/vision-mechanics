@@ -1,8 +1,8 @@
 /**
  * scene02.js
  * Scene 02: How Vision Begins
- * Clean educational ray propagation diagram on canvas:
- * 1. Light Source -> 2. Object Scatter -> 3. Eye Refraction -> 4. Brain Perception
+ * Simple 3-step visual sequence with clear directional arrows:
+ * 1. Light comes from a source -> 2. Light reflects off objects -> 3. Reflected light enters our eyes
  */
 
 class Scene02 {
@@ -13,7 +13,6 @@ class Scene02 {
     this.isActive = false;
     this.activeStage = 1;
     this.time = 0;
-    this.particles = [];
   }
 
   init() {
@@ -24,7 +23,6 @@ class Scene02 {
 
     window.addEventListener('resize', () => this.resize());
 
-    // Bind step cards
     const stepCards = document.querySelectorAll('.flow-step-card');
     stepCards.forEach(card => {
       card.addEventListener('click', (e) => {
@@ -33,20 +31,6 @@ class Scene02 {
         if (stageNum) this.selectStage(stageNum);
       });
     });
-
-    this.initParticles();
-  }
-
-  initParticles() {
-    this.particles = [];
-    for (let i = 0; i < 30; i++) {
-      this.particles.push({
-        progress: Math.random(),
-        speed: 0.003 + Math.random() * 0.003,
-        offsetY: (Math.random() - 0.5) * 12,
-        size: 2 + Math.random() * 1.5
-      });
-    }
   }
 
   resize() {
@@ -87,108 +71,115 @@ class Scene02 {
     this.animId = requestAnimationFrame(() => this.loop());
   }
 
+  drawArrow(ctx, x1, y1, x2, y2, color, width, alpha = 1) {
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    const headLen = 12;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
   draw() {
     const ctx = this.ctx;
     const w = this.canvas.width;
     const h = this.canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // 4 Stations Coordinates
+    // 3 Clear Stations: Light Source (top-left) -> Object (bottom-center) -> Eye (right)
+    const source = { x: w * 0.18, y: h * 0.28, color: '#E07A5F', label: '1. LIGHT SOURCE', sub: 'Sun or lamp' };
+    const object = { x: w * 0.48, y: h * 0.68, color: '#70A99E', label: '2. OBJECT', sub: 'Reflects light' };
+    const eye    = { x: w * 0.80, y: h * 0.36, color: '#5685AC', label: '3. HUMAN EYE', sub: 'Receives reflected light' };
+
+    // Arrow 1: Light Source -> Object
+    const a1Active = this.activeStage === 1 || this.activeStage === 2;
+    this.drawArrow(ctx, source.x + 36, source.y + 30, object.x - 38, object.y - 34, '#E07A5F', a1Active ? 4 : 2.5, a1Active ? 1 : 0.4);
+
+    // Extra scattered rays bouncing off object in other directions (showing only some reaches our eye)
+    ctx.save();
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(object.x, object.y - 40);
+    ctx.lineTo(object.x - 45, object.y - 110);
+    ctx.moveTo(object.x + 25, object.y - 35);
+    ctx.lineTo(object.x + 70, object.y - 115);
+    ctx.stroke();
+    ctx.restore();
+
+    // Arrow 2: Object -> Eye
+    const a2Active = this.activeStage === 2 || this.activeStage === 3;
+    this.drawArrow(ctx, object.x + 38, object.y - 26, eye.x - 46, eye.y + 24, '#5685AC', a2Active ? 4 : 2.5, a2Active ? 1 : 0.4);
+
+    // Traveling light pulse along the active path
+    ctx.save();
+    const prog = (this.time * 0.45) % 1;
+    let px, py, pColor;
+    if (prog < 0.5) {
+      const t = prog / 0.5;
+      px = (source.x + 36) + ((object.x - 38) - (source.x + 36)) * t;
+      py = (source.y + 30) + ((object.y - 34) - (source.y + 30)) * t;
+      pColor = '#E07A5F';
+    } else {
+      const t = (prog - 0.5) / 0.5;
+      px = (object.x + 38) + ((eye.x - 46) - (object.x + 38)) * t;
+      py = (object.y - 26) + ((eye.y + 24) - (object.y - 26)) * t;
+      pColor = '#5685AC';
+    }
+    ctx.beginPath();
+    ctx.arc(px, py, 5, 0, Math.PI * 2);
+    ctx.fillStyle = pColor;
+    ctx.fill();
+    ctx.restore();
+
+    // Draw Station Nodes
     const stations = [
-      { id: 1, label: '1. LIGHT SOURCE', sub: 'Sun / Lamp', x: w * 0.12, y: h * 0.35, color: '#E07A5F', icon: '☀️' },
-      { id: 2, label: '2. OBJECT', sub: 'Surface Reflection', x: w * 0.38, y: h * 0.65, color: '#70A99E', icon: '🍎' },
-      { id: 3, label: '3. THE EYE', sub: 'Cornea & Lens', x: w * 0.65, y: h * 0.45, color: '#5685AC', icon: '👁️' },
-      { id: 4, label: '4. THE BRAIN', sub: 'Visual Cortex', x: w * 0.88, y: h * 0.35, color: '#2D4A66', icon: '🧠' }
+      { ...source, id: 1, icon: '☀️' },
+      { ...object, id: 2, icon: '🍎' },
+      { ...eye,    id: 3, icon: '👁️' }
     ];
 
-    // Connecting Rail Path
-    ctx.save();
-    ctx.strokeStyle = '#E2E5E8';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(stations[0].x, stations[0].y);
-    ctx.lineTo(stations[1].x, stations[1].y);
-    ctx.lineTo(stations[2].x, stations[2].y);
-    ctx.lineTo(stations[3].x, stations[3].y);
-    ctx.stroke();
-    ctx.restore();
-
-    // Active Highlighted Segment
-    const currentIdx = this.activeStage - 1;
-    ctx.save();
-    ctx.strokeStyle = stations[currentIdx].color;
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    if (currentIdx === 0) {
-      ctx.moveTo(stations[0].x, stations[0].y);
-      ctx.lineTo(stations[1].x, stations[1].y);
-    } else if (currentIdx === 1) {
-      ctx.moveTo(stations[1].x, stations[1].y);
-      ctx.lineTo(stations[2].x, stations[2].y);
-    } else if (currentIdx === 2) {
-      ctx.moveTo(stations[2].x, stations[2].y);
-      ctx.lineTo(stations[3].x, stations[3].y);
-    } else {
-      ctx.moveTo(stations[0].x, stations[0].y);
-      ctx.lineTo(stations[1].x, stations[1].y);
-      ctx.lineTo(stations[2].x, stations[2].y);
-      ctx.lineTo(stations[3].x, stations[3].y);
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // Flowing Particles
-    ctx.save();
-    this.particles.forEach(p => {
-      p.progress = (p.progress + p.speed) % 1;
-
-      // Segment interpolation
-      let seg = Math.min(2, Math.floor(p.progress * 3));
-      let segProgress = (p.progress * 3) - seg;
-
-      let p1 = stations[seg];
-      let p2 = stations[seg + 1];
-
-      let px = p1.x + (p2.x - p1.x) * segProgress;
-      let py = p1.y + (p2.y - p1.y) * segProgress + p.offsetY;
-
-      ctx.beginPath();
-      ctx.arc(px, py, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = seg === currentIdx ? stations[seg].color : '#5685AC';
-      ctx.globalAlpha = 0.75;
-      ctx.fill();
-    });
-    ctx.restore();
-
-    // Draw Stations
     stations.forEach(st => {
       const isSelected = st.id === this.activeStage;
+      const radius = isSelected ? 42 : 34;
 
-      // Outer Circle
       ctx.save();
       ctx.beginPath();
-      ctx.arc(st.x, st.y, isSelected ? 36 : 28, 0, Math.PI * 2);
+      ctx.arc(st.x, st.y, radius, 0, Math.PI * 2);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
       ctx.strokeStyle = isSelected ? st.color : '#CBD5E1';
       ctx.lineWidth = isSelected ? 4 : 2;
       ctx.stroke();
 
-      // Station Icon
-      ctx.font = isSelected ? '22px sans-serif' : '18px sans-serif';
+      ctx.font = isSelected ? '28px sans-serif' : '22px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(st.icon, st.x, st.y);
 
-      // Station Labels
-      ctx.font = isSelected ? 'bold 13px Manrope, Inter, sans-serif' : '600 12px Manrope, Inter, sans-serif';
+      ctx.font = 'bold 13px Manrope, Inter, sans-serif';
       ctx.fillStyle = isSelected ? '#172B42' : '#687789';
-      ctx.fillText(st.label, st.x, st.y + (isSelected ? 52 : 44));
+      ctx.fillText(st.label, st.x, st.y + radius + 20);
 
-      ctx.font = '11px Inter, sans-serif';
+      ctx.font = '12px Inter, sans-serif';
       ctx.fillStyle = '#8E9BAA';
-      ctx.fillText(st.sub, st.x, st.y + (isSelected ? 68 : 58));
-
+      ctx.fillText(st.sub, st.x, st.y + radius + 37);
       ctx.restore();
     });
   }
